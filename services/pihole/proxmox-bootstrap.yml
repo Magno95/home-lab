@@ -1,0 +1,48 @@
+#cloud-config
+{
+  "timezone": "Europe/Rome",
+  "package_update": true,
+  "package_upgrade": true,
+  "packages": [
+    "qemu-guest-agent",
+    "docker.io",
+    "docker-compose",
+    "bind9-dnsutils",
+    "curl",
+    "ca-certificates",
+    "python3"
+  ],
+  "write_files": [
+    {
+      "path": "/home/debian/homelab/pihole/docker-compose.yml",
+      "owner": "debian:debian",
+      "permissions": "0644",
+      "defer": true,
+      "content": "services:\n  unbound:\n    image: klutchell/unbound@sha256:9a3939ca33d6d3b42b81a70391bb8e43f0a08d2bd7a3fdffb43d427493345c36\n    container_name: unbound\n    restart: unless-stopped\n    networks:\n      dns:\n        ipv4_address: 172.30.0.2\n    logging:\n      driver: json-file\n      options:\n        max-size: 10m\n        max-file: \"3\"\n\n  pihole:\n    image: pihole/pihole@sha256:5b9c8cf51de7d6d3f2240dbe72baf5f06e1fd39cb4d77a99fab4fa13e23bd1be\n    container_name: pihole\n    restart: unless-stopped\n    depends_on:\n      - unbound\n    ports:\n      - \"192.168.1.201:53:53/tcp\"\n      - \"192.168.1.201:53:53/udp\"\n      - \"192.168.1.201:80:80/tcp\"\n    environment:\n      TZ: Europe/Rome\n      FTLCONF_dns_upstreams: \"172.30.0.2#53\"\n      FTLCONF_dns_listeningMode: all\n    volumes:\n      - ./etc-pihole:/etc/pihole\n    networks:\n      dns:\n        ipv4_address: 172.30.0.3\n    logging:\n      driver: json-file\n      options:\n        max-size: 10m\n        max-file: \"3\"\n\nnetworks:\n  dns:\n    driver: bridge\n    ipam:\n      config:\n        - subnet: 172.30.0.0/24\n"
+    }
+  ],
+  "runcmd": [
+    [
+      "systemctl",
+      "enable",
+      "--now",
+      "qemu-guest-agent"
+    ],
+    [
+      "systemctl",
+      "enable",
+      "--now",
+      "docker"
+    ],
+    [
+      "sh",
+      "-c",
+      "cd /home/debian/homelab/pihole && docker compose pull --quiet && docker compose up -d"
+    ],
+    [
+      "sh",
+      "-c",
+      "install -d /var/lib/homelab && date -Is > /var/lib/homelab/bootstrap-complete"
+    ]
+  ]
+}

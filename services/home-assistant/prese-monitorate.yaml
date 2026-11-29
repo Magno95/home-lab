@@ -1,0 +1,86 @@
+- triggers:
+    - trigger: time_pattern
+      seconds: "/15"
+  actions:
+    - variables:
+        dispositivi: >-
+          {%- set prese = namespace(ids=[]) -%}
+          {%- for interruttore in states.switch -%}
+            {%- set dispositivo = device_id(interruttore.entity_id) -%}
+            {%- if dispositivo and dispositivo not in prese.ids -%}
+              {%- set nomi = [
+                device_attr(dispositivo, 'name_by_user'),
+                device_attr(dispositivo, 'name'),
+                device_attr(dispositivo, 'model')
+              ] | reject('none') | join(' ') -%}
+              {%- if interruttore.attributes.get('device_class') == 'outlet'
+                    or nomi | regex_search('\\b(presa|plug|outlet|socket|steckdose)\\b|s60zb', ignorecase=true) -%}
+                {%- set prese.ids = prese.ids + [dispositivo] -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {{- prese.ids -}}
+        misure: >-
+          {%- set fonti = namespace(potenza={}, energia={}) -%}
+          {%- set unita_potenza = {'mW': 0.001, 'W': 1, 'kW': 1000, 'MW': 1000000} -%}
+          {%- set unita_energia = {'Wh': 0.001, 'kWh': 1, 'MWh': 1000} -%}
+          {%- for dispositivo in dispositivi -%}
+            {%- set fonti_presa = namespace(potenza=false, energia=false) -%}
+            {%- for entita in device_entities(dispositivo) | select('match', '^sensor\\.') | sort -%}
+              {%- set classe = state_attr(entita, 'device_class') -%}
+              {%- set unita = state_attr(entita, 'unit_of_measurement') -%}
+              {%- set valore = states(entita) | float(none) -%}
+              {%- if classe == 'power' and unita in unita_potenza and not fonti_presa.potenza -%}
+                {%- set fonti_presa.potenza = true -%}
+                {%- set watt = valore * unita_potenza[unita] if valore is number else none -%}
+                {%- set fonti.potenza = dict(fonti.potenza, **{entita: watt}) -%}
+              {%- elif classe == 'energy' and unita in unita_energia and not fonti_presa.energia
+                      and state_attr(entita, 'state_class') in ['total', 'total_increasing'] -%}
+                {%- set fonti_presa.energia = true -%}
+                {%- set kwh = valore * unita_energia[unita] if valore is number and valore >= 0 else none -%}
+                {%- set fonti.energia = dict(fonti.energia, **{entita: kwh}) -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+          {{- {'potenza': fonti.potenza, 'energia': fonti.energia} -}}
+        aggiornamento_energia: >-
+          {%- set precedenti = state_attr('sensor.energia_totale_prese', 'contatori') or {} -%}
+          {%- set aggiornamento = namespace(contatori=precedenti, incremento=0) -%}
+          {%- for entita, lettura in misure.energia.items() if lettura is number -%}
+            {%- set ultimo, possibile_reset = precedenti.get(entita, [lettura, none]) -%}
+            {%- if lettura >= ultimo -%}
+              {%- set aggiornamento.incremento = aggiornamento.incremento + lettura - ultimo -%}
+              {%- set ultimo, possibile_reset = lettura, none -%}
+            {%- elif lettura <= ultimo * 0.2 -%}
+              {#- Un calo isolato non basta per confermare il riavvio del contatore. -#}
+              {%- if possibile_reset is number and lettura > possibile_reset -%}
+                {%- set aggiornamento.incremento = aggiornamento.incremento + lettura -%}
+                {%- set ultimo, possibile_reset = lettura, none -%}
+              {%- else -%}
+                {%- set possibile_reset = lettura -%}
+              {%- endif -%}
+            {%- endif -%}
+            {%- set aggiornamento.contatori = dict(aggiornamento.contatori, **{entita: [ultimo, possibile_reset]}) -%}
+          {%- endfor -%}
+          {{- {'contatori': aggiornamento.contatori, 'incremento': aggiornamento.incremento} -}}
+  sensor:
+    - name: Potenza totale prese
+      unique_id: homelab_potenza_totale_prese
+      default_entity_id: sensor.potenza_totale_prese
+      device_class: power
+      state_class: measurement
+      unit_of_measurement: W
+      availability: "{{ misure.potenza.values() | select('number') | list | count > 0 }}"
+      state: "{{ misure.potenza.values() | select('number') | sum | round(3) }}"
+      attributes:
+        fonti: "{{ misure.potenza.keys() | list }}"
+        fonti_disponibili: "{{ misure.potenza.values() | select('number') | list | count }}"
+    - name: Energia totale prese
+      unique_id: homelab_energia_totale_prese
+      default_entity_id: sensor.energia_totale_prese
+      device_class: energy
+      state_class: total_increasing
+      unit_of_measurement: kWh
+      state: "{{ (this.state | float(0) + aggiornamento_energia.incremento) | round(6) }}"
+      attributes:
+        contatori: "{{ aggiornamento_energia.contatori }}"

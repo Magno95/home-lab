@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.key
+*.pem
+*.bundle
+*.tgz
+
+# Schermata di conferma del router con codice di autorizzazione.
+/docs/screenshots/fritz-conferma-dns-20261013.jpg
+
+# Skill di terze parti installata localmente e registrata in skills-lock.json.
+/.agents/skills/home-assistant-best-practices/
+/skills/home-assistant-best-practices

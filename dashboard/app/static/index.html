@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Homelab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='24' height='8' rx='2' fill='%232f6f5e'/%3E%3Crect x='4' y='18' width='24' height='8' rx='2' fill='%232f6f5e'/%3E%3Ccircle cx='9' cy='10' r='1.6' fill='%23fff'/%3E%3Ccircle cx='9' cy='22' r='1.6' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Homelab</h1>
+      <p class="sub" id="subtitle">Caricamento…</p>
+    </div>
+    <div class="top-actions">
+      <span class="overall" id="overall" hidden></span>
+      <button type="button" class="refresh" id="refresh" aria-label="Aggiorna ora">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="alert" hidden></div>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
+
+  <footer class="foot">
+    Aggiornamento automatico ogni 10 s · sola lettura
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

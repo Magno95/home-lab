@@ -1,0 +1,20 @@
+# Stack homelab: ~/homelab/dashboard/ sulla VM Debian "docker" (192.168.1.201).
+# Apri http://192.168.1.201:8090 da qualsiasi dispositivo della LAN.
+services:
+  dashboard:
+    build: .
+    image: homelab-dashboard:local
+    container_name: homelab-dashboard
+    network_mode: host        # raggiunge Ajax/Tapo su 127.0.0.1 e Pi-hole sulla porta 80
+    user: "1000:1000"
+    env_file: .env
+    environment:
+      PORT: "8090"
+    volumes:
+      - /:/host:ro             # solo per leggere lo spazio disco della VM
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

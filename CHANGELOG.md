@@ -1,0 +1,12 @@
+# Changelog
+
+Le versioni di questo changelog si riferiscono al repository Home-lab. Le versioni dei singoli servizi sono riportate nelle rispettive schede.
+
+## Non rilasciato
+
+## v1.0.0 — 2026-11-29
+
+- Prima versione dell’inventario, delle guide operative e delle configurazioni già documentate per Proxmox, Pi-hole, Tailscale e Home Assistant.
+- Inclusi i sorgenti della dashboard di stato e lo script di verifica SMART del disco. Lo stato operativo dei servizi e le verifiche aperte sono riportati nel [README](README.md).
+- Aggiunte le regole per commit, changelog, tag e ripristino. Esclusi da Git i file di ambiente locali, le chiavi e gli artefatti temporanei.
+- Registrata in `skills-lock.json` la versione della skill Home Assistant installata localmente.

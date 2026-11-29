@@ -1,0 +1,45 @@
+services:
+  unbound:
+    image: klutchell/unbound@sha256:9a3939ca33d6d3b42b81a70391bb8e43f0a08d2bd7a3fdffb43d427493345c36
+    container_name: unbound
+    restart: unless-stopped
+    networks:
+      dns:
+        ipv4_address: 172.30.0.2
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  pihole:
+    image: pihole/pihole@sha256:5b9c8cf51de7d6d3f2240dbe72baf5f06e1fd39cb4d77a99fab4fa13e23bd1be
+    container_name: pihole
+    restart: unless-stopped
+    depends_on:
+      - unbound
+    ports:
+      - "192.168.1.201:53:53/tcp"
+      - "192.168.1.201:53:53/udp"
+      - "192.168.1.201:80:80/tcp"
+    environment:
+      TZ: Europe/Rome
+      FTLCONF_dns_upstreams: "172.30.0.2#53"
+      FTLCONF_dns_listeningMode: all
+    volumes:
+      - ./etc-pihole:/etc/pihole
+    networks:
+      dns:
+        ipv4_address: 172.30.0.3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  dns:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

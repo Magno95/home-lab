@@ -1,0 +1,67 @@
+# Home Assistant OS e Zigbee
+
+## VM 102 sul Lenovo
+
+Installata via SSH su `pve` il 25 novembre 2026. L’installazione parte da un’immagine nuova, secondo la scelta già documentata nella [scheda hardware](lenovo-hardware.md).
+
+- Proxmox `102 home-assistant`, 2 vCPU, 2 GiB RAM, disco da 32 GiB su `local-lvm`, avvio automatico. Q35, OVMF con disco EFI e Secure Boot disattivato, VirtIO SCSI e QEMU Guest Agent.
+- Immagine [Home Assistant OS 18.4 per QEMU/Proxmox](https://github.com/home-assistant/operating-system/releases/tag/18.4). Archivio `haos_ova-18.4.qcow2.xz` verificato con il digest SHA-256 pubblicato da GitHub, decompresso e importato su `scsi0`.
+- Bridge `vmbr0`, IPv4 in DHCP. Il 25 novembre il QEMU Guest Agent ha riportato `192.168.1.37` su `enp6s18`. Accesso in LAN [su porta 80](http://192.168.1.37/). La porta 8123 reindirizza alla porta 80. Per ritrovare l’indirizzo dopo un cambio di lease, usa `qm guest cmd 102 network-get-interfaces` su Proxmox.
+- Home Assistant Core 2026.11.3 in esecuzione. Il 25 novembre l’API di onboarding ha confermato tutti i passaggi completati e Chrome ha mostrato la dashboard autenticata.
+- La VM rientra nel job Proxmox delle 03:00 su `backup-usb`, configurato per tutte le VM. Il primo archivio della 102 resta da verificare.
+- Per le operazioni su Core dal Mac, usa la CLI HAOS via SSH su Proxmox, per esempio `ssh homelab-pve 'qm guest exec 102 --timeout 90 -- /usr/bin/ha core check'`. Per i registri di dispositivi ed entità e le configurazioni delle plance si usa anche l’API WebSocket autenticata. [CLI HAOS](https://www.home-assistant.io/common-tasks/os/#home-assistant-via-the-command-line) · [API WebSocket](https://developers.home-assistant.io/docs/api/websocket/)
+
+## Coordinatore Zigbee
+
+- SONOFF Dongle Plus MG24 collegato al Lenovo. Proxmox lo passa alla VM con `usb0: host=10c4:ea60`. Il 25 novembre il monitor QEMU e la directory `/dev/serial/by-id/` dentro HAOS hanno entrambi confermato il rilevamento del dongle.
+- Il 25 novembre l’interfaccia di [ZHA](http://192.168.1.37/config/zha/dashboard) ha confermato la rete sul canale 20, radio `ezsp`, 115200 baud. Il percorso seriale persistente inizia con `/dev/serial/by-id/usb-SONOFF_SONOFF_Dongle_Plus_MG24_`.
+- Primo sensore SONOFF SNZB-02D abbinato il 25 novembre tramite **Aggiungi dispositivo** in ZHA. Tieni premuto il pulsante posteriore per 5 secondi finché l’icona del segnale lampeggia lentamente. Home Assistant ha completato l’inizializzazione e mostrato letture di temperatura, umidità e batteria. [Manuale SONOFF](https://support.sonoff.tech/snzb-02d-usermanual/)
+- Sensore assegnato all’[area Studio](http://192.168.1.37/config/areas/area/studio) il 25 novembre. Le sue entità di temperatura e umidità sono impostate come letture di riferimento dell’area. Entrambi i grafici hanno mostrato dati nello [storico dello Studio](http://192.168.1.37/history?entity_id=sensor.sonoff_snzb_02d_temperatura%2Csensor.sonoff_snzb_02d_umidita).
+- Presa SONOFF S60ZBTPF abbinata in ZHA il 25 novembre e rinominata [Presa lavasciuga](http://192.168.1.37/config/devices/device/6c9eeacb74add2b37b983610ae6626ee) nell’area Bagno. Il coordinatore ha accettato l’apertura della rete e l’inizializzazione è riuscita dopo un secondo tentativo. Verificate in Home Assistant le entità di potenza, energia, corrente e tensione. [Manuale SONOFF](https://support.sonoff.tech/s60zbtpf-usermanual/)
+- Dopo il riposizionamento in Bagno, il controllo via SSH in sola lettura del database Zigbee ha confermato un messaggio ricevuto alle 18:20:35 CET del 25 novembre, 41 secondi prima del controllo.
+- [Storico della presa lavasciuga](http://192.168.1.37/history?entity_id=sensor.sonoff_s60zbtpf_sommatoria_consegnata%2Csensor.sonoff_s60zbtpf_potenza) verificato il 25 novembre sia nel database di Home Assistant sia in Chrome. Il grafico **Sommatoria consegnata** mostra il contatore di energia in kWh, mentre **Potenza** mostra l’assorbimento in W. Al primo controllo erano presenti soltanto letture iniziali a zero.
+- Seconda presa SONOFF S60ZBTPF rilevata in ZHA il 25 novembre, rinominata [Presa scaldasalviette](http://192.168.1.37/config/devices/device/5cb6560554bbaf11c9a6e9916cb456a8) e assegnata a Bagno via API locale. Verificati gli stati delle entità di energia, potenza e tensione.
+- [Topologia Zigbee](http://192.168.1.37/config/zha/visualization) aggiornata il 25 novembre. I descrittori Zigbee confermano entrambe le prese come instradatori. La scansione vede entrambe le prese come vicine al coordinatore e tra loro. Nella tabella della presa lavasciuga, il SONOFF SNZB-02D dello Studio risulta un dispositivo figlio. [Guida ZHA](https://www.home-assistant.io/integrations/zha/#visualization-of-the-zigbee-network-topology-and-device-links)
+- Terza presa SONOFF S60ZBTPF rilevata in ZHA il 29 novembre, rinominata [Presa stufetta](http://192.168.1.37/config/devices/device/d6bf104bc69711c78f4e7e21c0075f37) e assegnata a Bagno. Con la presa spenta, Home Assistant mostrava 0 W e 0 kWh.
+
+## Plance dello storico
+
+Le plance sono nella barra laterale di Home Assistant. I grafici dello storico mostrano le ultime 24 ore.
+
+- [Storico sensori](http://192.168.1.37/storico-sensori) mostra temperatura e umidità del SONOFF SNZB-02D in Studio.
+- [Storico prese](http://192.168.1.37/storico-prese) mostra energia in kWh e potenza in W per [Lavasciuga](http://192.168.1.37/storico-prese/lavasciuga), [Scaldasalviette](http://192.168.1.37/storico-prese/scaldasalviette) e [Stufetta](http://192.168.1.37/storico-prese/stufetta).
+- La vista predefinita [Totale prese](http://192.168.1.37/storico-prese/totale) mostra la somma della potenza istantanea delle letture disponibili in W, l’energia cumulata in kWh e il consumo giornaliero degli ultimi 14 giorni. Lo storico aggregato parte dal 29 novembre 2026. Per il consumo giornaliero Home Assistant usa le statistiche del sensore di energia. [Scheda Grafico delle statistiche](https://www.home-assistant.io/dashboards/statistics-graph/)
+
+### Totali delle prese
+
+- Home Assistant cerca ogni 15 secondi i dispositivi con uno switch di classe `outlet` o riconoscibili come prese dal nome o modello, tra cui SONOFF S60ZB. Se un modello generico non espone la classe `outlet`, assegnargli un nome come **Presa scrivania** lo fa rientrare nella ricerca. Ogni dispositivo contribuisce con un sensore di potenza e un contatore di energia, se li espone. [Funzione device_entities](https://www.home-assistant.io/template-functions/device_entities/)
+- La prima lettura di ogni contatore inizia la misurazione per quella presa. Le letture successive aggiungono al totale solo l’incremento; Home Assistant conserva l’ultima lettura quando il contatore diventa indisponibile. Il 29 novembre il Recorder ha registrato tre fonti di potenza disponibili e tre contatori di energia.
+- La configurazione è in [prese-monitorate.yaml](../services/home-assistant/prese-monitorate.yaml). Su HAOS il file va in `/config/prese-monitorate.yaml` ed è caricato con `template: !include prese-monitorate.yaml` da `/config/configuration.yaml`. Dopo una modifica, esegui `ha core check` e riavvia Core.
+- Per rimuovere i totali, elimina l’inclusione `template:` e la vista **Totale prese**, poi verifica la configurazione e riavvia Core. Per ripristinare tutta la configurazione e la plancia precedenti all’intervento del 29 novembre, usa le copie `/config/configuration.yaml.before-prese-20261129` e `/config/lovelace.storico_prese.before-20261129.json`. Ripristina il file della plancia in `/config/.storage/lovelace.storico_prese` a Core fermo.
+
+## Apple Casa
+
+Il 25 novembre 2026 è stato configurato **Prese Bagno** con l’integrazione HomeKit Bridge in `/config/configuration.yaml`. Il filtro `include_entities` pubblica i comandi delle prese come accessori `outlet`.
+
+| Nome in Casa | Entità Home Assistant |
+|---|---|
+| Presa lavasciuga | `switch.sonoff_s60zbtpf` |
+| Presa scaldasalviette | `switch.sonoff_s60zbtpf_2` |
+| Presa stufetta | `switch.presa_stufetta` |
+
+- Dopo `ha core check` e il riavvio di Core, Home Assistant ha risposto via HTTP e ha registrato nuovamente lo stato di entrambe le prese. Il Mac ha rilevato `Prese Bagno` via Bonjour (`_hap._tcp`) sulla porta `21063/tcp`. L’endpoint HomeKit ha risposto HTTP 401 a una richiesta senza abbinamento.
+- Per abbinare il bridge, apri **Notifiche** in Home Assistant sul Mac. Su iPhone o iPad connesso al Wi‑Fi di casa, apri **Casa → + → Aggiungi accessorio** e scansiona il QR. Puoi anche selezionare **Prese Bagno** tra gli accessori rilevati e inserire il codice a otto cifre della stessa notifica. L’abbinamento del bridge aggiunge entrambe le prese, che puoi assegnare alla stanza **Bagno**. Il 25 novembre l’utente ha confermato il collegamento e Home Assistant ha registrato l’abbinamento. [Home Assistant](http://192.168.1.37/) · [Guida HomeKit Bridge](https://www.home-assistant.io/integrations/homekit/#setup) · [Guida Apple](https://support.apple.com/it-it/guide/iphone/-iph125110541/ios)
+- Casa offre accensione, spegnimento e stato delle prese. Le misure di energia e potenza sono disponibili in [Storico prese](http://192.168.1.37/storico-prese).
+- Il 29 novembre 2026 la **Presa stufetta** è stata aggiunta al bridge esistente e verificata spenta nell’app Casa sul Mac, nella stanza **Predefinita**. Per rimuovere questa presa dal bridge, elimina `switch.presa_stufetta` sia da `include_entities` sia da `entity_config`, poi esegui `ha core check` e riavvia Core.
+- Per disattivare il bridge, rimuovi **Prese Bagno** da Casa se è già abbinato, elimina il blocco `homekit:` da `configuration.yaml`, esegui `ha core check` e riavvia Core. La copia precedente alla modifica è `/config/configuration.yaml.before-homekit-20261125`. Per il ripristino su un’altra istanza conserva anche i file `.storage/homekit.*` se vuoi mantenere l’abbinamento. [Migrazione HomeKit](https://www.home-assistant.io/integrations/homekit/#move-home-assistant-install)
+
+## Timer dello scaldasalviette
+
+- Ogni passaggio da spento ad acceso di `switch.sonoff_s60zbtpf_2` avvia `timer.scaldasalviette` per 60 minuti. Lo spegnimento manuale annulla il timer. Alla scadenza Home Assistant spegne la presa. Il conto vale anche per le accensioni da Apple Casa e dal pulsante della presa quando Home Assistant riceve lo stato Zigbee.
+- Il timer usa `restore: true` per conservare la scadenza ai riavvii di Core. All’avvio e ogni minuto l’automazione spegne la presa se è accesa e il timer è fermo. Se Home Assistant o la presa sono irraggiungibili alla scadenza, il comando può essere eseguito quando tornano disponibili. [Guida Timer](https://www.home-assistant.io/integrations/timer)
+- Il 25 novembre 2026 `ha core check` è riuscito. Dopo il riavvio il timer risultava `idle`, la presa era spenta e l’automazione risultava attiva. Una prova isolata con presa simulata ha confermato l’avvio a 60 minuti, l’annullamento allo spegnimento, il nuovo conto alla riaccensione e il comando di spegnimento alla scadenza e all’avvio con timer già scaduto. [Automazione](http://192.168.1.37/config/automation/edit/scaldasalviette_spegnimento_automatico)
+- Per disattivare lo spegnimento automatico, disabilita l’automazione in Home Assistant. Per rimuovere la configurazione, elimina la voce `scaldasalviette` dal blocco `timer:` in `/config/configuration.yaml` e la voce `scaldasalviette_spegnimento_automatico` in `/config/automations.yaml`, poi esegui `ha core check` e riavvia Core. Le copie dei due file precedenti alla modifica hanno suffisso `.before-scaldasalviette-20261125`.
+
+## Arresto e ripristino
+
+Da Proxmox, `qm shutdown 102` arresta HAOS. Per sospendere anche l’avvio automatico, usa `qm set 102 --onboot 0`. A VM spenta, `qm set 102 --delete usb0` scollega il dongle dalla VM. Per ricollegarlo, usa `qm set 102 --usb0 host=10c4:ea60` e avvia la VM. Per il ripristino da un archivio Proxmox, segui la [scheda backup](backup.md).
