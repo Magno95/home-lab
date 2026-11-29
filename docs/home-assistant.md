@@ -26,6 +26,18 @@ Installata via SSH su `pve` il 25 novembre 2026. L’installazione parte da un�
 - Secondo SONOFF SNZB-02D abbinato in ZHA il 29 novembre e assegnato all’area Bagno con il nome **Sensore bagno**. Dopo l’inizializzazione la scheda del dispositivo ha mostrato valori per temperatura, umidità e batteria. [Sensore bagno](http://192.168.1.37/config/devices/device/554bbbc366ea8d09491a43b5872aeeed)
 - Terzo SONOFF SNZB-02D rilevato in ZHA il 29 novembre, rinominato **Sensore camera da letto** e assegnato all’area Camera da letto. La scheda del dispositivo ha mostrato valori per temperatura, umidità e batteria. [Sensore camera da letto](http://192.168.1.37/config/devices/device/76de1f4d70d24a968dbd5bd6fd348216)
 
+## Temperature in Panoramica
+
+La [Panoramica](http://192.168.1.37/home/overview) mostra sotto il nome della stanza la lettura del sensore di temperatura selezionato nelle impostazioni dell’area. Il 29 novembre sono state verificate in Chrome le schede di **Bagno** (17,3 °C), **Camera da letto** (19,5 °C) e **Studio** (19,7 °C). [Impostazioni delle aree](https://www.home-assistant.io/docs/organizing/areas/#editing-an-area)
+
+| Area | Sensore di temperatura di riferimento |
+|---|---|
+| Bagno | `sensor.sensore_bagno_temperatura` |
+| Camera da letto | `sensor.sonoff_snzb_02d_temperatura_2` |
+| Studio | `sensor.sonoff_snzb_02d_temperatura` |
+
+Per ripristinare la visualizzazione precedente, rimuovi la selezione del sensore di temperatura in **Sensori correlati** nelle impostazioni delle aree Bagno e Camera da letto.
+
 ## Plance dello storico
 
 Le plance sono nella barra laterale di Home Assistant. I grafici dello storico mostrano le ultime 24 ore.
