@@ -4,6 +4,8 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+- Aggiunto il sensore SONOFF SNZB-02D al Bagno in Home Assistant e verificate le letture di temperatura, umidità e batteria.
+
 ## v1.0.0 — 2026-11-29
 
 - Prima versione dell’inventario, delle guide operative e delle configurazioni già documentate per Proxmox, Pi-hole, Tailscale e Home Assistant.
