@@ -42,7 +42,7 @@ Per ripristinare la visualizzazione precedente, rimuovi la selezione del sensore
 
 Le plance sono nella barra laterale di Home Assistant. I grafici dello storico mostrano le ultime 24 ore.
 
-- [Storico sensori](http://192.168.1.37/storico-sensori) mostra temperatura e umidità del SONOFF SNZB-02D in Studio.
+- [Storico sensori](http://192.168.1.37/storico-sensori) mostra temperatura e umidità, con una vista per [Studio](http://192.168.1.37/storico-sensori/studio), [Bagno](http://192.168.1.37/storico-sensori/bagno) e [Camera da letto](http://192.168.1.37/storico-sensori/camera-da-letto). Il 29 novembre 2026 sono state verificate le letture nei quattro grafici delle due nuove viste. Per rimuovere una vista aggiunta, apri la modifica della plancia ed elimina la relativa vista.
 - [Storico prese](http://192.168.1.37/storico-prese) mostra energia in kWh e potenza in W per [Lavasciuga](http://192.168.1.37/storico-prese/lavasciuga), [Scaldasalviette](http://192.168.1.37/storico-prese/scaldasalviette) e [Stufetta](http://192.168.1.37/storico-prese/stufetta).
 - La vista predefinita [Totale prese](http://192.168.1.37/storico-prese/totale) mostra la somma della potenza istantanea delle letture disponibili in W, l’energia cumulata in kWh e il consumo giornaliero degli ultimi 14 giorni. Lo storico aggregato parte dal 29 novembre 2026. Per il consumo giornaliero Home Assistant usa le statistiche del sensore di energia. [Scheda Grafico delle statistiche](https://www.home-assistant.io/dashboards/statistics-graph/)
 

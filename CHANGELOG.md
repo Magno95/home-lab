@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.2.0 — 2026-11-29
+
+- Aggiunte e verificate le viste Bagno e Camera da letto in Storico sensori, con i grafici di temperatura e umidità delle ultime 24 ore.
+
 ## v1.1.0 — 2026-11-29
 
 - Aggiunto il sensore SONOFF SNZB-02D al Bagno in Home Assistant e verificate le letture di temperatura, umidità e batteria.
