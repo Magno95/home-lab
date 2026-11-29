@@ -17,7 +17,7 @@
 
 | Servizio | Dove si raggiunge | Ultima evidenza documentata |
 |---|---|---|
-| Home Assistant OS | [Home Assistant in LAN](http://192.168.1.37/) · indirizzo DHCP | **29 nov 2026** · Presa stufetta assegnata al Bagno, con letture di potenza e consumi verificate. [Storico prese](http://192.168.1.37/storico-prese/totale) mostra i grafici della [Stufetta](http://192.168.1.37/storico-prese/stufetta) e il totale, con tutte e tre le prese rilevate. Sensore SONOFF del Bagno abbinato in ZHA, con letture di temperatura, umidità e batteria verificate. [Scheda](docs/home-assistant.md) |
+| Home Assistant OS | [Home Assistant in LAN](http://192.168.1.37/) · indirizzo DHCP | **29 nov 2026** · Presa stufetta assegnata al Bagno, con letture di potenza e consumi verificate. [Storico prese](http://192.168.1.37/storico-prese/totale) mostra i grafici della [Stufetta](http://192.168.1.37/storico-prese/stufetta) e il totale, con tutte e tre le prese rilevate. Sensori SONOFF di Bagno e Camera da letto abbinati in ZHA, con letture di temperatura, umidità e batteria verificate. [Scheda](docs/home-assistant.md) |
 | HomeKit Bridge · Prese Bagno | App Casa tramite il bridge `Prese Bagno` sulla LAN, `192.168.1.37:21063/tcp` | **29 nov 2026** · Presa stufetta visibile in Apple Casa, nella stanza Predefinita. **25 nov** · verificato lo spegnimento automatico dello scaldasalviette dopo un’ora. [Scheda](docs/home-assistant.md#apple-casa) · [Timer](docs/home-assistant.md#timer-dello-scaldasalviette) |
 
 ## Servizi da confermare sul Lenovo

@@ -24,6 +24,7 @@ Installata via SSH su `pve` il 25 novembre 2026. L’installazione parte da un�
 - [Topologia Zigbee](http://192.168.1.37/config/zha/visualization) aggiornata il 25 novembre. I descrittori Zigbee confermano entrambe le prese come instradatori. La scansione vede entrambe le prese come vicine al coordinatore e tra loro. Nella tabella della presa lavasciuga, il SONOFF SNZB-02D dello Studio risulta un dispositivo figlio. [Guida ZHA](https://www.home-assistant.io/integrations/zha/#visualization-of-the-zigbee-network-topology-and-device-links)
 - Terza presa SONOFF S60ZBTPF rilevata in ZHA il 29 novembre, rinominata [Presa stufetta](http://192.168.1.37/config/devices/device/d6bf104bc69711c78f4e7e21c0075f37) e assegnata a Bagno. Con la presa spenta, Home Assistant mostrava 0 W e 0 kWh.
 - Secondo SONOFF SNZB-02D abbinato in ZHA il 29 novembre e assegnato all’area Bagno con il nome **Sensore bagno**. Dopo l’inizializzazione la scheda del dispositivo ha mostrato valori per temperatura, umidità e batteria. [Sensore bagno](http://192.168.1.37/config/devices/device/554bbbc366ea8d09491a43b5872aeeed)
+- Terzo SONOFF SNZB-02D rilevato in ZHA il 29 novembre, rinominato **Sensore camera da letto** e assegnato all’area Camera da letto. La scheda del dispositivo ha mostrato valori per temperatura, umidità e batteria. [Sensore camera da letto](http://192.168.1.37/config/devices/device/76de1f4d70d24a968dbd5bd6fd348216)
 
 ## Plance dello storico
 

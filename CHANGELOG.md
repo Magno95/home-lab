@@ -5,6 +5,7 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 ## Non rilasciato
 
 - Aggiunto il sensore SONOFF SNZB-02D al Bagno in Home Assistant e verificate le letture di temperatura, umidità e batteria.
+- Assegnato il sensore SONOFF SNZB-02D alla Camera da letto e verificate le letture di temperatura, umidità e batteria.
 
 ## v1.0.0 — 2026-11-29
 
