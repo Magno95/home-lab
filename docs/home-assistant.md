@@ -46,6 +46,13 @@ Le plance sono nella barra laterale di Home Assistant. I grafici dello storico m
 - [Storico prese](http://192.168.1.37/storico-prese) mostra energia in kWh e potenza in W per [Lavasciuga](http://192.168.1.37/storico-prese/lavasciuga), [Scaldasalviette](http://192.168.1.37/storico-prese/scaldasalviette) e [Stufetta](http://192.168.1.37/storico-prese/stufetta).
 - La vista predefinita [Totale prese](http://192.168.1.37/storico-prese/totale) mostra la somma della potenza istantanea delle letture disponibili in W, l’energia cumulata in kWh e il consumo giornaliero degli ultimi 14 giorni. Lo storico aggregato parte dal 29 novembre 2026. Per il consumo giornaliero Home Assistant usa le statistiche del sensore di energia. [Scheda Grafico delle statistiche](https://www.home-assistant.io/dashboards/statistics-graph/)
 
+### Stima del costo dell’energia
+
+- Le quattro viste di **Storico prese** mostrano una stima in euro ottenuta moltiplicando i kWh cumulati per la tariffa media della quota consumi per la vendita di energia elettrica. La stima esclude tariffe regolate di rete, oneri di sistema, quote fisse e di potenza, accise e IVA.
+- Il totale segue il contatore aggregato avviato il 29 novembre 2026. Le viste individuali seguono i rispettivi contatori Zigbee, che possono includere consumi precedenti.
+- Per aggiornare la tariffa, apri [Aiutanti](http://192.168.1.37/config/helpers), seleziona **Tariffa energia** e immetti il nuovo prezzo unitario in €/kWh. Modifica il mese indicato nel nome e mantieni l’ID `input_number.tariffa_energia_di_riferimento`. Il nuovo prezzo si applica a tutti i kWh cumulati mostrati nelle viste.
+- Il 30 novembre 2026 sono stati verificati la configurazione salvata e il calcolo delle quattro schede con il motore di Home Assistant e le letture del Recorder. Per annullare la modifica, rimuovi le quattro schede **Costo stimato dell’energia** dalla plancia, poi elimina l’aiutante della tariffa. [Scheda Markdown](https://www.home-assistant.io/dashboards/markdown/)
+
 ### Totali delle prese
 
 - Home Assistant cerca ogni 15 secondi i dispositivi con uno switch di classe `outlet` o riconoscibili come prese dal nome o modello, tra cui SONOFF S60ZB. Se un modello generico non espone la classe `outlet`, assegnargli un nome come **Presa scrivania** lo fa rientrare nella ricerca. Ogni dispositivo contribuisce con un sensore di potenza e un contatore di energia, se li espone. [Funzione device_entities](https://www.home-assistant.io/template-functions/device_entities/)

@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.3.0 — 2026-11-30
+
+- Aggiunta la stima della sola energia nelle quattro viste di Storico prese, con una tariffa di riferimento modificabile in Home Assistant.
+
 ## v1.2.0 — 2026-11-29
 
 - Aggiunte e verificate le viste Bagno e Camera da letto in Storico sensori, con i grafici di temperatura e umidità delle ultime 24 ore.
