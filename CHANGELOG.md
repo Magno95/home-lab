@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.7.0 — 2026-12-01
+
+- Aggiunti alla vista Lavasciuga lo stato rilevato dalla potenza e i conteggi di lavaggi e asciugature per giorno, settimana e mese correnti.
+
 ## v1.6.0 — 2026-12-01
 
 - Aggiunto il blocco DNS di Fullstory su Pi-hole e verificato su A e AAAA. Confermata la risoluzione di Google Tag Manager e Amplitude con le eccezioni per i test di lavoro.

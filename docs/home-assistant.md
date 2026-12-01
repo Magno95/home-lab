@@ -61,6 +61,15 @@ Le plance sono nella barra laterale di Home Assistant. I grafici di temperatura,
 - La configurazione è in [prese-monitorate.yaml](../services/home-assistant/prese-monitorate.yaml). Su HAOS il file va in `/config/prese-monitorate.yaml` ed è caricato con `template: !include prese-monitorate.yaml` da `/config/configuration.yaml`. Dopo una modifica, esegui `ha core check` e ricarica i template con `template.reload`.
 - Per rimuovere i totali, elimina l’inclusione `template:` e la vista **Totale prese**, poi verifica la configurazione e riavvia Core. Per ripristinare tutta la configurazione e la plancia precedenti all’intervento del 29 novembre, usa le copie `/config/configuration.yaml.before-prese-20261129` e `/config/lovelace.storico_prese.before-20261129.json`. Ripristina il file della plancia in `/config/.storage/lovelace.storico_prese` a Core fermo.
 
+### Cicli della lavasciuga
+
+- La scheda **Cicli lavasciuga** nella [vista Lavasciuga](http://192.168.1.37/storico-prese/lavasciuga) mostra lo stato rilevato e i cicli completati oggi, nella settimana corrente e nel mese corrente. Un programma combinato può aggiungere un lavaggio e un’asciugatura.
+- Il sensore `sensor.lavasciuga_cicli` campiona la presa ogni 30 secondi. Riconosce il lavaggio dopo tre minuti consecutivi ad almeno 1.500 W e l’asciugatura dopo venti minuti consecutivi tra 220 e 550 W. Registra le fasi riconosciute dopo 15 minuti sotto 8 W e assegna il ciclo alla data dell’ultima attività. I lavaggi a freddo e le asciugature brevi possono sfuggire al conteggio.
+- Il sensore ripristina lo stato agli avvii di Home Assistant e conserva le date dei cicli per 45 giorni. In caso di spegnimento della presa o di perdita della lettura, scarta la sessione interrotta. [Ripristino dei sensori template](https://www.home-assistant.io/integrations/template/#trigger-based-template-entities)
+- Il 1 dicembre 2026 `ha core check` è riuscito. Il motore dei template ha riprodotto dal Recorder un lavaggio, un’asciugatura e un profilo con entrambe le firme. Verificati in Chrome i tre periodi e nel Recorder il salvataggio dei due cicli confermati.
+- Per registrare un ciclo verificato manualmente, usa l’evento `homelab_lavasciuga_ciclo_confermato` con `modo` (`lavaggio` o `asciugatura`) e `fine` (data e ora ISO 8601 con fuso orario). Ripetere lo stesso modo e orario conta una sola volta.
+- La logica è in [prese-monitorate.yaml](../services/home-assistant/prese-monitorate.yaml) e la scheda è in [cicli-lavasciuga-card.yaml](../services/home-assistant/cicli-lavasciuga-card.yaml). Per il ripristino, rimuovi la scheda **Cicli lavasciuga** dalla vista oppure carica la copia `/config/lovelace.storico_prese.before-cicli-20261201.json` via `lovelace/config/save`. Ripristina poi `/config/prese-monitorate.yaml` da `/config/prese-monitorate.yaml.before-cicli-20261201`, verifica con `ha core check` e usa `template.reload`.
+
 ## Apple Casa
 
 Il 25 novembre 2026 è stato configurato **Prese Bagno** con l’integrazione HomeKit Bridge in `/config/configuration.yaml`. Il filtro `include_entities` pubblica i comandi delle prese come accessori `outlet`.

@@ -1,0 +1,25 @@
+type: markdown
+title: Cicli lavasciuga
+entity_id: sensor.lavasciuga_cicli
+content: |
+  {% set sensore = 'sensor.lavasciuga_cicli' -%}
+  {% if has_value(sensore) -%}
+  **{{ states(sensore) }}**
+
+  {% set lavaggi = state_attr(sensore, 'lavaggi') or [] -%}
+  {% set asciugature = state_attr(sensore, 'asciugature') or [] -%}
+  {% set oggi = today_at() -%}
+  | Periodo | Lavaggi | Asciugature |
+  | :--- | ---: | ---: |
+  {% for nome, inizio in [
+    ('Oggi', oggi),
+    ('Settimana corrente', oggi - timedelta(days=oggi.weekday())),
+    ('Mese corrente', oggi.replace(day=1))
+  ] -%}
+  {%- set soglia = as_timestamp(inizio) -%}
+  | **{{ nome }}** | {{ lavaggi | select('ge', soglia) | list | count }} | {{ asciugature | select('ge', soglia) | list | count }} |
+  {% endfor %}
+  Cicli completati, stimati dall’assorbimento.
+  {%- else -%}
+  In attesa delle letture della lavasciuga.
+  {%- endif %}

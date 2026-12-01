@@ -145,3 +145,73 @@
             {%- set dati.prese = dict(dati.prese, **{fonte: totali.periodi}) -%}
           {%- endfor -%}
           {{- dati.prese -}}
+
+- triggers:
+    - trigger: time_pattern
+      seconds: "/30"
+      id: campione
+    - trigger: homeassistant
+      event: start
+      id: campione
+    - trigger: event
+      event_type: homelab_lavasciuga_ciclo_confermato
+      id: conferma
+  actions:
+    - variables:
+        ora: "{{ as_timestamp(now()) | int }}"
+        potenza: "{{ states('sensor.sonoff_s60zbtpf_potenza') | float(none) }}"
+        presa_accesa: "{{ is_state('switch.sonoff_s60zbtpf', 'on') }}"
+        precedente: "{{ state_attr('sensor.lavasciuga_cicli', 'sessione') or {} }}"
+        aggiornamento: >-
+          {%- set limite = ora - 45 * 86400 -%}
+          {%- set cicli = namespace(
+            lavaggio=state_attr('sensor.lavasciuga_cicli', 'lavaggi') | default([], true) | select('ge', limite) | list,
+            asciugatura=state_attr('sensor.lavasciuga_cicli', 'asciugature') | default([], true) | select('ge', limite) | list,
+            sessione={}, stato='A riposo') -%}
+          {%- if trigger.id == 'conferma' -%}
+            {%- set fine = as_timestamp(trigger.event.data.get('fine'), 0) | int -%}
+            {%- set modo = trigger.event.data.get('modo') -%}
+            {%- if limite <= fine <= ora and modo == 'lavaggio' and fine not in cicli.lavaggio -%}
+              {%- set cicli.lavaggio = cicli.lavaggio + [fine] -%}
+            {%- elif limite <= fine <= ora and modo == 'asciugatura' and fine not in cicli.asciugatura -%}
+              {%- set cicli.asciugatura = cicli.asciugatura + [fine] -%}
+            {%- endif -%}
+            {%- set cicli.sessione = precedente -%}
+            {%- set cicli.stato = states('sensor.lavasciuga_cicli') -%}
+          {%- elif potenza is not number -%}
+            {%- set cicli.stato = 'Dati non disponibili' -%}
+          {%- elif presa_accesa -%}
+            {#- Un campione recente è necessario per proseguire una sessione dopo un'interruzione. -#}
+            {%- set sessione = precedente if ora - precedente.get('campione', 0) <= 90 else {} -%}
+            {%- if sessione or potenza >= 8 -%}
+              {%- set attivita = ora if potenza >= 8 else sessione.ultima_attivita -%}
+              {%- set banda = 'lavaggio' if potenza >= 1500 else 'asciugatura' if 220 <= potenza <= 550 else '' -%}
+              {%- set inizio_banda = sessione.inizio_banda if banda == sessione.get('banda') else ora -%}
+              {%- set lavaggio = sessione.get('lavaggio', false) or (banda == 'lavaggio' and ora - inizio_banda >= 180) -%}
+              {%- set asciugatura = sessione.get('asciugatura', false) or (banda == 'asciugatura' and ora - inizio_banda >= 1200) -%}
+              {%- if ora - attivita >= 900 -%}
+                {%- if lavaggio and attivita not in cicli.lavaggio -%}
+                  {%- set cicli.lavaggio = cicli.lavaggio + [attivita] -%}
+                {%- endif -%}
+                {%- if asciugatura and attivita not in cicli.asciugatura -%}
+                  {%- set cicli.asciugatura = cicli.asciugatura + [attivita] -%}
+                {%- endif -%}
+              {%- else -%}
+                {%- set cicli.stato = 'Asciugatura' if asciugatura else 'Lavaggio' if lavaggio else 'In rilevamento' -%}
+                {%- set cicli.sessione = dict(campione=ora, ultima_attivita=attivita, banda=banda,
+                  inizio_banda=inizio_banda, lavaggio=lavaggio, asciugatura=asciugatura) -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+          {{- dict(stato=cicli.stato, sessione=cicli.sessione,
+            lavaggi=cicli.lavaggio, asciugature=cicli.asciugatura) -}}
+  sensor:
+    - name: Lavasciuga cicli
+      unique_id: homelab_lavasciuga_cicli
+      default_entity_id: sensor.lavasciuga_cicli
+      icon: mdi:washing-machine
+      state: "{{ aggiornamento.stato }}"
+      attributes:
+        sessione: "{{ aggiornamento.sessione }}"
+        lavaggi: "{{ aggiornamento.lavaggi }}"
+        asciugature: "{{ aggiornamento.asciugature }}"
