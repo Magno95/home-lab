@@ -1,6 +1,6 @@
 # Home-lab
 
-**Inventario aggiornato il 30 novembre 2026.** Le date in tabella indicano l’esito delle verifiche effettuate.
+**Inventario aggiornato il 1 dicembre 2026.** Le date in tabella indicano l’esito delle verifiche effettuate.
 
 ## Servizi sulla VM 101
 
@@ -9,7 +9,7 @@
 | Giorno · diario alimentare | [Apri Giorno](https://giorno.home.arpa) · dalla VM `127.0.0.1:8093/health` | **17 nov 2026** · versione 1.3.0, HTTPS valido e lettura etichette verificata nel sito pubblicato. SQLite sul volume `giorno-data`, backup all’avvio e ogni 24 ore, ultime 30 copie. [Scheda](docs/giorno.md) |
 | My Expenses Hub · bilancio condiviso | [Apri My Expenses Hub](https://myexpenseshub.home.arpa) · dalla VM `127.0.0.1:8091` | **16 nov 2026** · app verificata prima e dopo la ricreazione del proxy. SQLite sul volume `expenses-data`, con backup locali e copia cifrata su Netsons. [Verifica del proxy](docs/giorno.md) |
 | Caddy · proxy HTTPS delle due app | `192.168.1.201:443`, tramite i nomi delle app | **17 nov 2026** · HTTPS verificato anche sull’alias `giorno.myexpenseshub.home.arpa`. Accesso LAN/VPN con CA interna. [Configurazione](docs/tailscale.md) |
-| Pi-hole + Unbound · DNS della LAN | [Pannello Pi-hole](http://192.168.1.201/admin/) · DNS su porta 53 TCP/UDP | **25 nov 2026** · il registro delle query si apre dal Mac dopo un ricaricamento senza cache. **16 nov** · verificati i nomi locali di Giorno. Ultima prova documentata della risoluzione ricorsiva e DNSSEC in ottobre. Pi-hole inoltra a Unbound sulla rete Docker interna. [Configurazione DNS](services/pihole/README.md) |
+| Pi-hole + Unbound · DNS della LAN | [Pannello Pi-hole](http://192.168.1.201/admin/) · DNS su porta 53 TCP/UDP | **1 dic 2026** · verificato dal Mac il blocco di `connect.facebook.net` su A e AAAA e la risoluzione di `www.facebook.com`, `example.com` e `giorno.home.arpa`. Il pannello risponde via HTTP. Pi-hole inoltra a Unbound sulla rete Docker interna. [Configurazione DNS](services/pihole/README.md) · [Blocco Meta Pixel](services/pihole/README.md#blocco-del-meta-pixel) |
 | Tailscale · accesso remoto | Servizio di sistema `tailscaled` su `homelab-docker` | **29 ott 2026** · VM online e SSH via Tailscale riuscito dal Mac. **5 nov** · verificata la policy che consente Mac e iPhone verso l’homelab ed esclude l’iPad di lavoro. [Configurazione VPN](docs/tailscale.md) |
 | Connettori Tapo e Ajax | VM 101, stack `tapo-ajax`. API locali su `127.0.0.1:8080/health` (Tapo) e `127.0.0.1:8082/v1/state` (Ajax). Ricevitore SIA su `192.168.1.201:12345/tcp` | **28 nov 2026, 09:21 CET** · health check HTTP 200 e SIA `up`. Ajax disattivato, Soggiorno in privacy con notifiche spente, Ingresso Retro in attesa. Ricezione della notifica di prova di Ingresso confermata dall’utente. [Scheda](docs/tapo-ajax.md#verifica-del-28-novembre-2026) |
 

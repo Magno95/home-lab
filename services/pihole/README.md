@@ -48,6 +48,20 @@ Per tornare ai DNS precedenti, aprire il router tramite **http://192.168.1.1**: 
 - Pi-hole Core 6.4.3, Web 6.6, FTL 6.7.1.
 - Le immagini in `docker-compose.yml` sono fissate ai digest verificati. Per aggiornare i container occorre scegliere e verificare nuovi digest.
 
+## Blocco del Meta Pixel
+
+Il 1 dicembre 2026 è stata aggiunta una regola esatta per `connect.facebook.net` alla lista di blocco di Pi-hole. Il dominio ospita lo script `fbevents.js` del Meta Pixel e l’SDK JavaScript usato da alcuni siti per «Accedi con Facebook» e per i plugin social. La regola si applica ai dispositivi che usano Pi-hole ed è salvata nel suo volume persistente. [Integrazione WooCommerce di Meta](https://github.com/meta/facebook-for-woocommerce/blob/main/facebook-commerce-pixel-event.php) · [SDK Facebook](https://developers.facebook.com/docs/javascript/quickstart/)
+
+`www.facebook.com` continua a risolversi. Pi-hole filtra il nome del dominio, quindi la richiesta del pixel a `www.facebook.com/tr` richiede un filtro nel browser per essere bloccata singolarmente. Gli eventi inviati direttamente dai server dei negozi tramite Conversions API passano fuori dalla rete di casa. [Conversions API di Meta](https://developers.facebook.com/docs/facebook-business-extension/fbe/guides/pixel-events/)
+
+Prima dell’intervento `connect.facebook.net` restituiva un indirizzo pubblico. Dopo l’intervento, interrogando `192.168.1.201` dal Mac, le query A e AAAA restituiscono rispettivamente `0.0.0.0` e `::`. Nello stesso controllo si risolvono `www.facebook.com` e `giorno.home.arpa` via UDP ed `example.com` via TCP.
+
+Per rimuovere la regola dalla VM 101, eseguire il comando seguente e ripetere le query A e AAAA dal Mac per verificare il ripristino.
+
+```bash
+sudo docker exec pihole pihole deny remove connect.facebook.net
+```
+
 ## Accessi privati
 
 Password Debian e Pi-hole impostate privatamente dall'utente, con completamento confermato il 13 ottobre 2026. Nessuna password letta o inclusa nel progetto. Per cambiarle in futuro:

@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.4.0 — 2026-12-01
+
+- Aggiunto a Pi-hole il blocco esatto di `connect.facebook.net` per limitare il Meta Pixel. Verificati dal Mac il blocco IPv4 e IPv6 e la risoluzione di Facebook, di un dominio pubblico e di Giorno.
+
 ## v1.3.0 — 2026-11-30
 
 - Aggiunta la stima della sola energia nelle quattro viste di Storico prese, con una tariffa di riferimento modificabile in Home Assistant.
