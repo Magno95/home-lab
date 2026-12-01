@@ -62,6 +62,14 @@ Per rimuovere la regola dalla VM 101, eseguire il comando seguente e ripetere le
 sudo docker exec pihole pihole deny remove connect.facebook.net
 ```
 
+## Verifica dei tracker pubblicitari
+
+Il 1 dicembre 2026 sono state interrogate dal Mac le risposte DNS di `192.168.1.201`. StevenBlack e HaGeZi Multi Normal risultano entrambe attive. Il controllo è stato eseguito in sola lettura.
+
+- Blocco confermato per `www.googleadservices.com`, `googleads.g.doubleclick.net`, `www.google-analytics.com`, `analytics.tiktok.com`, `ct.pinterest.com`, `tr.snapchat.com`, `px.ads.linkedin.com`, `bat.bing.com`, `static.criteo.net`, `d.adroll.com` e `trc.taboola.com`.
+- `rs.fullstory.com`, `rs.eu1.fullstory.com` ed `edge.eu1.fullstory.com` risolvono. Sono endpoint documentati per la registrazione delle sessioni. HaGeZi Pro include `rs.fullstory.com`. [Documentazione Fullstory](https://help.fullstory.com/hc/en-us/articles/360020622854-Can-I-use-Content-Security-Policy-CSP-with-Fullstory)
+- `www.googletagmanager.com`, `api2.amplitude.com`, `api.eu.amplitude.com` e `cdn.amplitude.com` risolvono grazie a eccezioni esatte del 22 novembre 2026. Per quei domini sono già presenti regole di blocco in Gravity e Pi-hole dà precedenza alle eccezioni. `cdn.eu.amplitude.com` risolve ed è coperto da HaGeZi Pro tramite `amplitude.com`. Nelle eccezioni esaminate manca una motivazione operativa. [Priorità delle regole Pi-hole](https://docs.pi-hole.net/database/domain-database/#priorities)
+
 ## Accessi privati
 
 Password Debian e Pi-hole impostate privatamente dall'utente, con completamento confermato il 13 ottobre 2026. Nessuna password letta o inclusa nel progetto. Per cambiarle in futuro:

@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.4.1 — 2026-12-01
+
+- Documentati i risultati della verifica dei tracker pubblicitari e le eccezioni locali rilevate su Pi-hole.
+
 ## v1.4.0 — 2026-12-01
 
 - Aggiunto a Pi-hole il blocco esatto di `connect.facebook.net` per limitare il Meta Pixel. Verificati dal Mac il blocco IPv4 e IPv6 e la risoluzione di Facebook, di un dominio pubblico e di Giorno.
