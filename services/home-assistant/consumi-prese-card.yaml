@@ -1,0 +1,27 @@
+type: markdown
+title: Consumi e costo stimato
+entity_id:
+  - sensor.energia_totale_prese
+  - input_number.tariffa_energia_di_riferimento
+  - sensor.consumi_prese_per_periodo
+content: |
+  {%- set tariffa = states(config.entity_id[1]) | float(none) -%}
+  {%- set consumi = state_attr(config.entity_id[2], 'consumi') or {} -%}
+  {%- set valori = consumi.get(config.entity_id[0], {}) -%}
+  {%- set aggiornato = as_timestamp(states(config.entity_id[2]), 0) -%}
+  {%- set oggi = today_at() -%}
+  | Periodo | Consumo | Costo stimato |
+  | :--- | ---: | ---: |
+  {% for chiave, nome, inizio in [
+    ('oggi', 'Oggi', oggi),
+    ('settimana', 'Settimana corrente', oggi - timedelta(days=oggi.weekday())),
+    ('mese', 'Mese corrente', oggi.replace(day=1))
+  ] -%}
+  {%- set kwh = valori.get(chiave) if aggiornato >= as_timestamp(inizio) else none -%}
+  | **{{ nome }}** | {{ ('%.2f' | format(kwh) | replace('.', ',')) ~ ' kWh' if kwh is number else '—' }} | {{ ('%.2f' | format(kwh * tariffa) | replace('.', ',')) ~ ' €' if kwh is number and tariffa is number else '—' }} |
+  {% endfor %}
+  {% if tariffa is number -%}
+  {{ state_attr(config.entity_id[1], 'friendly_name') }} · {{ '%.6f' | format(tariffa) | replace('.', ',') }} €/kWh. Sola energia, IVA esclusa.
+  {%- else -%}
+  Tariffa di riferimento non disponibile.
+  {%- endif %}

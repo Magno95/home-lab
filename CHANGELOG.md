@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.5.0 — 2026-12-01
+
+- Mostrati i consumi e i costi stimati di oggi, della settimana e del mese correnti nelle quattro viste di Storico prese. Sostituito il grafico cumulativo con il consumo per giorno.
+
 ## v1.4.1 — 2026-12-01
 
 - Documentati i risultati della verifica dei tracker pubblicitari e le eccezioni locali rilevate su Pi-hole.

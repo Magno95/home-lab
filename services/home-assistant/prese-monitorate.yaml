@@ -84,3 +84,64 @@
       state: "{{ (this.state | float(0) + aggiornamento_energia.incremento) | round(6) }}"
       attributes:
         contatori: "{{ aggiornamento_energia.contatori }}"
+
+- triggers:
+    - trigger: homeassistant
+      event: start
+    - trigger: time_pattern
+      minutes: "/5"
+      seconds: 35
+  actions:
+    - variables:
+        fonti:
+          - sensor.energia_totale_prese
+          - sensor.sonoff_s60zbtpf_sommatoria_consegnata
+          - sensor.sonoff_s60zbtpf_sommatoria_consegnata_2
+          - sensor.presa_stufetta_sommatoria_consegnata
+        oggi: "{{ as_timestamp(today_at()) }}"
+        settimana: "{{ as_timestamp(today_at() - timedelta(days=now().weekday())) }}"
+        mese: "{{ as_timestamp(today_at().replace(day=1)) }}"
+        # Mantiene l'ultima ora nelle statistiche a 5 minuti durante la compilazione oraria.
+        inizio_breve: "{{ as_timestamp(utcnow().replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)) }}"
+    - action: recorder.get_statistics
+      data:
+        statistic_ids: "{{ fonti }}"
+        start_time: "{{ ([settimana, mese, inizio_breve] | min) | timestamp_utc }}"
+        end_time: "{{ inizio_breve | timestamp_utc }}"
+        period: hour
+        types: [change]
+        units:
+          energy: kWh
+      response_variable: storico
+    - action: recorder.get_statistics
+      data:
+        statistic_ids: "{{ fonti }}"
+        start_time: "{{ inizio_breve | timestamp_utc }}"
+        period: 5minute
+        types: [change]
+        units:
+          energy: kWh
+      response_variable: recente
+  sensor:
+    - name: Consumi prese per periodo
+      unique_id: homelab_consumi_prese_per_periodo
+      default_entity_id: sensor.consumi_prese_per_periodo
+      device_class: timestamp
+      state: "{{ utcnow().isoformat() }}"
+      attributes:
+        consumi: >-
+          {%- set dati = namespace(prese={}) -%}
+          {%- for fonte in fonti -%}
+            {%- set righe = storico.statistics.get(fonte, []) + recente.statistics.get(fonte, []) -%}
+            {%- set totali = namespace(periodi={}) -%}
+            {%- for nome, inizio in {'oggi': oggi, 'settimana': settimana, 'mese': mese}.items() -%}
+              {%- set valori = namespace(incrementi=[]) -%}
+              {%- for riga in righe if riga.change is defined and as_timestamp(riga.start) >= inizio -%}
+                {%- set valori.incrementi = valori.incrementi + [riga.change] -%}
+              {%- endfor -%}
+              {%- set totale = valori.incrementi | sum | round(6) if valori.incrementi else none -%}
+              {%- set totali.periodi = dict(totali.periodi, **{nome: totale}) -%}
+            {%- endfor -%}
+            {%- set dati.prese = dict(dati.prese, **{fonte: totali.periodi}) -%}
+          {%- endfor -%}
+          {{- dati.prese -}}
