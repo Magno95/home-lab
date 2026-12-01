@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.6.0 — 2026-12-01
+
+- Aggiunto il blocco DNS di Fullstory su Pi-hole e verificato su A e AAAA. Confermata la risoluzione di Google Tag Manager e Amplitude con le eccezioni per i test di lavoro.
+
 ## v1.5.0 — 2026-12-01
 
 - Mostrati i consumi e i costi stimati di oggi, della settimana e del mese correnti nelle quattro viste di Storico prese. Sostituito il grafico cumulativo con il consumo per giorno.

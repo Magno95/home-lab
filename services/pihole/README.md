@@ -67,8 +67,20 @@ sudo docker exec pihole pihole deny remove connect.facebook.net
 Il 1 dicembre 2026 sono state interrogate dal Mac le risposte DNS di `192.168.1.201`. StevenBlack e HaGeZi Multi Normal risultano entrambe attive. Il controllo è stato eseguito in sola lettura.
 
 - Blocco confermato per `www.googleadservices.com`, `googleads.g.doubleclick.net`, `www.google-analytics.com`, `analytics.tiktok.com`, `ct.pinterest.com`, `tr.snapchat.com`, `px.ads.linkedin.com`, `bat.bing.com`, `static.criteo.net`, `d.adroll.com` e `trc.taboola.com`.
-- `rs.fullstory.com`, `rs.eu1.fullstory.com` ed `edge.eu1.fullstory.com` risolvono. Sono endpoint documentati per la registrazione delle sessioni. HaGeZi Pro include `rs.fullstory.com`. [Documentazione Fullstory](https://help.fullstory.com/hc/en-us/articles/360020622854-Can-I-use-Content-Security-Policy-CSP-with-Fullstory)
-- `www.googletagmanager.com`, `api2.amplitude.com`, `api.eu.amplitude.com` e `cdn.amplitude.com` risolvono grazie a eccezioni esatte del 22 novembre 2026. Per quei domini sono già presenti regole di blocco in Gravity e Pi-hole dà precedenza alle eccezioni. `cdn.eu.amplitude.com` risolve ed è coperto da HaGeZi Pro tramite `amplitude.com`. Nelle eccezioni esaminate manca una motivazione operativa. [Priorità delle regole Pi-hole](https://docs.pi-hole.net/database/domain-database/#priorities)
+- Nella verifica iniziale `rs.fullstory.com`, `rs.eu1.fullstory.com` ed `edge.eu1.fullstory.com` risolvevano. HaGeZi Pro include `rs.fullstory.com`. I tre endpoint sono stati bloccati come descritto di seguito.
+- `www.googletagmanager.com`, `api2.amplitude.com`, `api.eu.amplitude.com` e `cdn.amplitude.com` risolvono grazie a eccezioni esatte del 22 novembre 2026. Le eccezioni servono per i test di lavoro e hanno precedenza sulle regole di Gravity. `cdn.eu.amplitude.com` risolve ed è coperto da HaGeZi Pro tramite `amplitude.com`. [Priorità delle regole Pi-hole](https://docs.pi-hole.net/database/domain-database/#priorities)
+
+## Blocco di Fullstory
+
+Il 1 dicembre 2026 sono state aggiunte tre regole esatte per `rs.fullstory.com`, `rs.eu1.fullstory.com` ed `edge.eu1.fullstory.com`, domini usati per registrare le sessioni. `edge.fullstory.com` era già bloccato. [Documentazione Fullstory](https://help.fullstory.com/hc/en-us/articles/360020622854-Can-I-use-Content-Security-Policy-CSP-with-Fullstory)
+
+Dal Mac, interrogando `192.168.1.201`, i quattro domini Fullstory e `connect.facebook.net` restituiscono `0.0.0.0` su A e `::` su AAAA. Le query A per `www.googletagmanager.com`, `api2.amplitude.com`, `api.eu.amplitude.com`, `cdn.amplitude.com` e `giorno.home.arpa` restituiscono indirizzi validi.
+
+Per rimuovere le tre regole aggiunte, eseguire il comando nella VM 101 e ripetere le query dal Mac.
+
+```bash
+sudo docker exec pihole pihole deny remove rs.fullstory.com rs.eu1.fullstory.com edge.eu1.fullstory.com
+```
 
 ## Accessi privati
 
