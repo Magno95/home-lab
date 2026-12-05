@@ -55,6 +55,8 @@ Il 5 dicembre 2026 sono stati verificati in Chrome i due termostati e l’apertu
 
 Il 5 dicembre alle 17:33 CET sono state verificate le 31 fasce del Bagno nell’editor e tramite API. L’automazione ha applicato **19,5 °C** per la fascia attiva del sabato. I blocchi a mezzanotte con `continua: true` proseguono la fascia precedente se la temperatura programmata coincide. Una prova isolata ha verificato il mantenimento della regolazione manuale a mezzanotte e l’applicazione del successivo cambio di fascia. Per ripristinare il calendario vuoto, rimuovi le fasce di **Programma Bagno** nell’editor e salva. [Calendario del Bagno](http://192.168.1.37/config/helpers?more-info-entity-id=schedule.programma_bagno&more-info-view=settings)
 
+Il 5 dicembre alle 17:37 CET sono state verificate le 17 fasce dello Studio e l’applicazione di **19 °C** al termostato per la fascia attiva del sabato. I blocchi notturni adiacenti con la stessa temperatura mantengono le modifiche manuali quando proseguono oltre mezzanotte. Per ripristinare il calendario vuoto, rimuovi le fasce di **Programma Studio** nell’editor e salva. [Calendario dello Studio](http://192.168.1.37/config/helpers?more-info-entity-id=schedule.programma_studio&more-info-view=settings)
+
 Per sospendere la programmazione, disattiva l’automazione. Per rimuoverla, elimina l’automazione, gli aiutanti **Programma Bagno** e **Programma Studio** e la plancia **Riscaldamento** dalle impostazioni. Per ricrearla, crea prima i due aiutanti e poi copia le configurazioni nei rispettivi editor YAML. [Automazione YAML](../services/home-assistant/programmazione-riscaldamento.yaml) · [Plancia YAML](../services/home-assistant/plancia-riscaldamento.yaml)
 
 ## Temperature in Panoramica

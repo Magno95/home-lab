@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.14.0 — 2026-12-05
+
+- Attivato il programma dello Studio con fasce feriali e del fine settimana e verificata l’applicazione della temperatura al termostato.
+
 ## v1.13.0 — 2026-12-05
 
 - Attivato il programma del Bagno con fasce feriali e del fine settimana. La prosecuzione della stessa fascia a mezzanotte mantiene la regolazione manuale.
