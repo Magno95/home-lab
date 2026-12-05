@@ -1,0 +1,38 @@
+alias: Calorifero Studio - temperatura ambiente
+description: Sincronizza il sensore dello Studio con l'ingresso di temperatura esterna della valvola SONOFF.
+triggers:
+  - trigger: temperature.changed
+    target:
+      entity_id: sensor.sonoff_snzb_02d_temperatura
+    options:
+      threshold:
+        type: any
+  - trigger: homeassistant
+    event: start
+  - trigger: state
+    entity_id: switch.studio_calorifero_studio_external_temperature_sensor
+    to: "on"
+  - trigger: state
+    entity_id: number.studio_calorifero_studio_external_temperature_sensor_value
+    from:
+      - unknown
+      - unavailable
+    not_to:
+      - unknown
+      - unavailable
+conditions:
+  - condition: state
+    entity_id: switch.studio_calorifero_studio_external_temperature_sensor
+    state: "on"
+actions:
+  - variables:
+      temperatura: "{{ states('sensor.sonoff_snzb_02d_temperatura') | float(-1) }}"
+  - condition: template
+    value_template: "{{ 0 <= temperatura <= 99.9 }}"
+  - action: number.set_value
+    target:
+      entity_id: number.studio_calorifero_studio_external_temperature_sensor_value
+    data:
+      value: "{{ temperatura }}"
+mode: queued
+max: 5

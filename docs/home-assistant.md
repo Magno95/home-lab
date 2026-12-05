@@ -27,6 +27,16 @@ Installata via SSH su `pve` il 25 novembre 2026. L’installazione parte da un�
 - Terzo SONOFF SNZB-02D rilevato in ZHA il 29 novembre, rinominato **Sensore camera da letto** e assegnato all’area Camera da letto. La scheda del dispositivo ha mostrato valori per temperatura, umidità e batteria. [Sensore camera da letto](http://192.168.1.37/config/devices/device/76de1f4d70d24a968dbd5bd6fd348216)
 - Valvola SONOFF TRVZB abbinata in ZHA il 5 dicembre 2026 con il nome [Calorifero Studio](http://192.168.1.37/config/devices/device/9cfccbd88358330eb3f36f62716af0b9) e assegnata all’area Studio. Il Recorder ha registrato 22,2 °C di temperatura rilevata, obiettivo 19 °C, modalità riscaldamento con richiesta inattiva e batteria al 100%. Il termostato è `climate.studio_calorifero_studio_termostato` e la batteria è `sensor.studio_calorifero_studio_batteria`. [Manuale SONOFF](https://support.sonoff.tech/trvzb-usermanual/)
 
+## Temperatura ambiente del Calorifero Studio
+
+Home Assistant inoltra alla valvola SONOFF TRVZB la lettura del sensore SNZB-02D dello Studio (`sensor.sonoff_snzb_02d_temperatura`). La valvola usa tale valore per regolare il riscaldamento quando **External temperature sensor** è acceso. La temperatura desiderata si imposta dal termostato. [Calorifero Studio](http://192.168.1.37/config/devices/device/9cfccbd88358330eb3f36f62716af0b9) · [Guida SONOFF](https://sonoff.tech/blogs/news/sonoff-trv-with-an-external-temperature-sensor-home-assistant)
+
+L’automazione invia la lettura quando cambia, all’avvio di Home Assistant, all’attivazione del sensore esterno o quando l’ingresso ZHA torna disponibile. Invia solo valori numerici tra 0 e 99,9 °C. Per ricrearla, incolla la configurazione nell’editor YAML di una nuova automazione. [Automazione attiva](http://192.168.1.37/config/automation/edit/1796484644958) · [Configurazione YAML](../services/home-assistant/calorifero-studio-temperatura-ambiente.yaml)
+
+Il 5 dicembre 2026, alle 16:31 CET, l’accensione del sensore esterno ha avviato l’automazione. Il sensore ambiente, l’ingresso ZHA e la temperatura corrente del termostato mostravano tutti **19,3 °C**. Il termostato indicava **19 °C** come obiettivo, con riscaldamento inattivo.
+
+Per tornare al sensore interno, disattiva l’automazione e spegni **External temperature sensor** dalla configurazione del dispositivo. [Automazione](http://192.168.1.37/config/automation/edit/1796484644958) · [Calorifero Studio](http://192.168.1.37/config/devices/device/9cfccbd88358330eb3f36f62716af0b9)
+
 ## Temperature in Panoramica
 
 La [Panoramica](http://192.168.1.37/home/overview) mostra sotto il nome della stanza la lettura del sensore di temperatura selezionato nelle impostazioni dell’area. Il 29 novembre sono state verificate in Chrome le schede di **Bagno** (17,3 °C), **Camera da letto** (19,5 °C) e **Studio** (19,7 °C). [Impostazioni delle aree](https://www.home-assistant.io/docs/organizing/areas/#editing-an-area)

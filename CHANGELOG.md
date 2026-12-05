@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.9.0 — 2026-12-05
+
+- Attivata la sincronizzazione della temperatura ambiente con la valvola SONOFF dello Studio e verificato che il termostato usi la lettura del sensore della stanza.
+
 ## v1.8.0 — 2026-12-05
 
 - Documentato l’abbinamento ZHA della valvola SONOFF TRVZB dello Studio e verificate le letture del termostato e della batteria.
