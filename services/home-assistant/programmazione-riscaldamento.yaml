@@ -1,0 +1,31 @@
+alias: Riscaldamento - applica temperatura programmata
+description: Applica la temperatura all'inizio di una fascia del Bagno o dello Studio.
+variables:
+  termostati:
+    schedule.programma_bagno: climate.bagno_calorifero_bagno_termostato
+    schedule.programma_studio: climate.studio_calorifero_studio_termostato
+triggers:
+  - trigger: schedule.block_started
+    target:
+      entity_id:
+        - schedule.programma_bagno
+        - schedule.programma_studio
+actions:
+  - condition: template
+    value_template: "{{ trigger is defined and trigger.entity_id is defined }}"
+  - variables:
+      termostato: "{{ termostati[trigger.entity_id] }}"
+      temperatura: "{{ trigger.to_state.attributes.get('temperatura') | float(none) }}"
+  - condition: template
+    value_template: >
+      {% set minima = state_attr(termostato, 'min_temp') | float(none) %}
+      {% set massima = state_attr(termostato, 'max_temp') | float(none) %}
+      {{ has_value(termostato) and temperatura is number and minima is number
+         and massima is number and minima <= temperatura <= massima }}
+  - action: climate.set_temperature
+    target:
+      entity_id: "{{ termostato }}"
+    data:
+      temperature: "{{ temperatura }}"
+mode: queued
+max: 5

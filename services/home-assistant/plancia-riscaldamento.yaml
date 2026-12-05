@@ -1,0 +1,48 @@
+views:
+  - title: Caloriferi
+    path: caloriferi
+    icon: mdi:radiator
+    type: sections
+    max_columns: 2
+    header:
+      card:
+        type: markdown
+        content: >
+          Apri **Modifica fasce** per scegliere gli orari settimanali.
+          In ogni fascia, scrivi `temperatura: 20.5` in **Dati aggiuntivi**,
+          usando il valore che desideri in gradi Celsius.
+    sections:
+      - type: grid
+        cards:
+          - type: thermostat
+            name: Bagno
+            entity: climate.bagno_calorifero_bagno_termostato
+            show_current_as_primary: true
+          - type: tile
+            entity: schedule.programma_bagno
+            name: Modifica fasce
+            hide_state: true
+            icon: mdi:calendar-clock
+            tap_action:
+              action: navigate
+              navigation_path: /config/helpers?more-info-entity-id=schedule.programma_bagno&more-info-view=settings
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/helpers?more-info-entity-id=schedule.programma_bagno&more-info-view=settings
+      - type: grid
+        cards:
+          - type: thermostat
+            name: Studio
+            entity: climate.studio_calorifero_studio_termostato
+            show_current_as_primary: true
+          - type: tile
+            entity: schedule.programma_studio
+            name: Modifica fasce
+            hide_state: true
+            icon: mdi:calendar-clock
+            tap_action:
+              action: navigate
+              navigation_path: /config/helpers?more-info-entity-id=schedule.programma_studio&more-info-view=settings
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/helpers?more-info-entity-id=schedule.programma_studio&more-info-view=settings

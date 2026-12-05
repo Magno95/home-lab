@@ -45,6 +45,16 @@ Il 5 dicembre 2026 alle 16:43 CET, sensore ambiente, ingresso ZHA e termostato i
 
 Per tornare al sensore interno, disattiva l’automazione del Bagno e spegni **External temperature sensor** nella pagina della valvola.
 
+## Programmazione del riscaldamento
+
+La plancia **Riscaldamento** mostra temperatura ambiente e obiettivo per Bagno e Studio. I pulsanti **Modifica fasce** aprono i rispettivi calendari `schedule.programma_bagno` e `schedule.programma_studio`, creati come aiutanti **Calendarizzazione**. Nella griglia settimanale crea una fascia, aprila e inserisci in **Dati aggiuntivi** un valore come `temperatura: 20.5` in °C, con il punto per i decimali. Salva la fascia e seleziona **Aggiorna** per salvare il calendario. [Plancia Riscaldamento](http://192.168.1.37/dashboard-riscaldamento/caloriferi) · [Calendari Home Assistant](https://www.home-assistant.io/integrations/schedule/#adding-additional-data)
+
+All’inizio di ogni fascia l’automazione applica l’obiettivo al termostato corrispondente. Una modifica manuale da Casa, Home Assistant o dalla valvola vale fino all’inizio della fascia successiva. Per abbassare la temperatura a fine giornata, aggiungi una fascia che cominci all’ora desiderata. [Automazione attiva](http://192.168.1.37/config/automation/edit/1796487009105)
+
+Il 5 dicembre 2026 sono stati verificati in Chrome i due termostati e l’apertura di entrambi gli editor direttamente dalla plancia. I calendari sono inizialmente vuoti. In un processo Home Assistant isolato sono stati verificati i destinatari per entrambe le stanze e il rifiuto di temperature mancanti, non numeriche o oltre i limiti del termostato.
+
+Per sospendere la programmazione, disattiva l’automazione. Per rimuoverla, elimina l’automazione, gli aiutanti **Programma Bagno** e **Programma Studio** e la plancia **Riscaldamento** dalle impostazioni. Per ricrearla, crea prima i due aiutanti e poi copia le configurazioni nei rispettivi editor YAML. [Automazione YAML](../services/home-assistant/programmazione-riscaldamento.yaml) · [Plancia YAML](../services/home-assistant/plancia-riscaldamento.yaml)
+
 ## Temperature in Panoramica
 
 La [Panoramica](http://192.168.1.37/home/overview) mostra sotto il nome della stanza la lettura del sensore di temperatura selezionato nelle impostazioni dell’area. Il 29 novembre sono state verificate in Chrome le schede di **Bagno** (17,3 °C), **Camera da letto** (19,5 °C) e **Studio** (19,7 °C). [Impostazioni delle aree](https://www.home-assistant.io/docs/organizing/areas/#editing-an-area)

@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.12.0 — 2026-12-05
+
+- Aggiunta la plancia Riscaldamento con calendari settimanali modificabili per Bagno e Studio e applicazione della temperatura all’inizio di ogni fascia.
+
 ## v1.11.0 — 2026-12-05
 
 - Aggiunti i termostati del Bagno e dello Studio al bridge HomeKit già abbinato e verificata la loro comparsa in Apple Casa.
