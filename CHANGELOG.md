@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.15.0 — 2026-12-05
+
+- Aggiunti a Storico sensori i grafici di temperatura effettiva e obiettivo dei caloriferi e le medie ambientali del giorno, della settimana e del mese per Bagno e Studio.
+
 ## v1.14.0 — 2026-12-05
 
 - Attivato il programma dello Studio con fasce feriali e del fine settimana e verificata l’applicazione della temperatura al termostato.

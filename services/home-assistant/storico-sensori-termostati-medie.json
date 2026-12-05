@@ -1,0 +1,62 @@
+{
+  "bagno": [
+    {
+      "type": "grid",
+      "cards": [
+        {
+          "type": "history-graph",
+          "title": "Temperatura e obiettivo (24 h)",
+          "hours_to_show": 24,
+          "expand_legend": true,
+          "entities": [
+            {
+              "entity": "climate.bagno_calorifero_bagno_termostato",
+              "name": "Bagno"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "cards": [
+        {
+          "type": "markdown",
+          "title": "Medie ambientali",
+          "entity_id": "sensor.medie_ambientali_per_periodo",
+          "content": "{% set medie = state_attr('sensor.medie_ambientali_per_periodo', 'medie') or {} -%}\n| Periodo | Temperatura media | Umidità media |\n| --- | ---: | ---: |\n{% for periodo, etichetta in [('oggi', 'Oggi'), ('settimana', 'Settimana corrente'), ('mese', 'Mese corrente')] -%}\n{% set dati = medie.get(periodo, {}) -%}\n{% set temperatura = dati.get('sensor.sensore_bagno_temperatura') -%}\n{% set umidita = dati.get('sensor.sensore_bagno_umidita') -%}\n| {{ etichetta }} | {{ ('%.1f' | format(temperatura)).replace('.', ',') ~ ' °C' if temperatura is number else '—' }} | {{ ('%.1f' | format(umidita)).replace('.', ',') ~ ' %' if umidita is number else '—' }} |\n{% endfor %}\n\nMedie sulle ore registrate dal Recorder.\n"
+        }
+      ]
+    }
+  ],
+  "studio": [
+    {
+      "type": "grid",
+      "cards": [
+        {
+          "type": "history-graph",
+          "title": "Temperatura e obiettivo (24 h)",
+          "hours_to_show": 24,
+          "expand_legend": true,
+          "entities": [
+            {
+              "entity": "climate.studio_calorifero_studio_termostato",
+              "name": "Studio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "cards": [
+        {
+          "type": "markdown",
+          "title": "Medie ambientali",
+          "entity_id": "sensor.medie_ambientali_per_periodo",
+          "content": "{% set medie = state_attr('sensor.medie_ambientali_per_periodo', 'medie') or {} -%}\n| Periodo | Temperatura media | Umidità media |\n| --- | ---: | ---: |\n{% for periodo, etichetta in [('oggi', 'Oggi'), ('settimana', 'Settimana corrente'), ('mese', 'Mese corrente')] -%}\n{% set dati = medie.get(periodo, {}) -%}\n{% set temperatura = dati.get('sensor.sonoff_snzb_02d_temperatura') -%}\n{% set umidita = dati.get('sensor.sonoff_snzb_02d_umidita') -%}\n| {{ etichetta }} | {{ ('%.1f' | format(temperatura)).replace('.', ',') ~ ' °C' if temperatura is number else '—' }} | {{ ('%.1f' | format(umidita)).replace('.', ',') ~ ' %' if umidita is number else '—' }} |\n{% endfor %}\n\nMedie sulle ore registrate dal Recorder.\n"
+        }
+      ]
+    }
+  ]
+}

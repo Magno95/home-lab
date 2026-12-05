@@ -79,6 +79,16 @@ Le plance sono nella barra laterale di Home Assistant. I grafici di temperatura,
 - [Storico prese](http://192.168.1.37/storico-prese) mostra energia in kWh e potenza in W per [Totale prese](http://192.168.1.37/storico-prese/totale), [Lavasciuga](http://192.168.1.37/storico-prese/lavasciuga), [Scaldasalviette](http://192.168.1.37/storico-prese/scaldasalviette) e [Stufetta](http://192.168.1.37/storico-prese/stufetta).
 - Ogni vista mostra il consumo di ciascun giorno negli ultimi 14 giorni con un grafico a barre. La vista predefinita **Totale prese** aggrega i consumi e somma la potenza istantanea delle letture disponibili. Lo storico aggregato parte dal 29 novembre 2026. [Scheda Grafico delle statistiche](https://www.home-assistant.io/dashboards/statistics-graph/)
 
+### Temperatura del termostato e medie ambientali
+
+Nelle viste **Bagno** e **Studio**, la scheda **Temperatura e obiettivo (24 h)** sovrappone la temperatura attuale usata dal termostato e il suo obiettivo effettivo, comprese le modifiche manuali. La temperatura attuale segue il sensore ambiente dall’attivazione della sorgente esterna. Lo storico del termostato inizia con il suo abbinamento. [Bagno](http://192.168.1.37/storico-sensori/bagno) · [Studio](http://192.168.1.37/storico-sensori/studio)
+
+La tabella **Medie ambientali** usa i sensori SNZB-02D delle due stanze. Le medie si basano sulle ore registrate dal Recorder dal principio del giorno, dal lunedì e dal primo del mese, nel fuso orario di Home Assistant. Il calcolo si aggiorna ogni ora e a mezzanotte. Il trattino indica un periodo ancora privo di dati. Il 5 dicembre 2026 sono state verificate le due viste in Chrome e confrontate tutte e dodici le medie con le statistiche orarie del Recorder. [Statistiche del Recorder](https://www.home-assistant.io/actions/recorder.get_statistics/)
+
+Il template è in [medie-ambientali.yaml](../services/home-assistant/medie-ambientali.yaml), incluso da `/config/configuration.yaml` con `template medie ambientali: !include medie-ambientali.yaml`. Esegui `ha core check` e `template.reload` per applicare le modifiche. I [blocchi delle due viste](../services/home-assistant/storico-sensori-termostati-medie.json) vanno inseriti all’inizio di `sections` nella rispettiva stanza.
+
+Per ripristinare la plancia precedente, puoi rimuovere le nuove schede dall’editor o caricare `/config/lovelace.storico_sensori.before-termostati-medie-20261205.json` con `lovelace/config/save` per `storico-sensori`. Rimuovi poi la riga di inclusione di `medie-ambientali.yaml` da `configuration.yaml`, verifica e ricarica i template. La copia precedente è `/config/configuration.yaml.before-medie-ambientali-20261205`. [API WebSocket](https://developers.home-assistant.io/docs/api/websocket/)
+
 ### Stima del costo dell’energia
 
 - La scheda **Consumi e costo stimato** mostra kWh ed euro per **Oggi** (da mezzanotte), **Settimana corrente** (da lunedì) e **Mese corrente** (dal primo giorno). Home Assistant usa il suo fuso orario locale e aggiorna le somme ogni cinque minuti con lo storico del Recorder. Il trattino nella colonna **Consumo** indica che Home Assistant è ancora in attesa di dati per il periodo. [Statistiche del Recorder](https://www.home-assistant.io/actions/recorder.get_statistics/)

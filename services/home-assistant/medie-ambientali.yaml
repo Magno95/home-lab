@@ -1,0 +1,64 @@
+- triggers:
+    - trigger: homeassistant
+      event: start
+    - trigger: time_pattern
+      minutes: "1"
+    - trigger: time
+      at: "00:00:00"
+    - trigger: event
+      event_type: event_template_reloaded
+  actions:
+    - variables:
+        fonti:
+          - sensor.sensore_bagno_temperatura
+          - sensor.sensore_bagno_umidita
+          - sensor.sonoff_snzb_02d_temperatura
+          - sensor.sonoff_snzb_02d_umidita
+        oggi: "{{ today_at().isoformat() }}"
+        settimana: "{{ (today_at() - timedelta(days=today_at().weekday())).isoformat() }}"
+        mese: "{{ today_at().replace(day=1).isoformat() }}"
+    - action: recorder.get_statistics
+      data:
+        statistic_ids: "{{ fonti }}"
+        start_time: "{{ oggi }}"
+        period: day
+        types: [mean]
+        units:
+          temperature: °C
+      response_variable: giornaliere
+    - action: recorder.get_statistics
+      data:
+        statistic_ids: "{{ fonti }}"
+        start_time: "{{ settimana }}"
+        period: week
+        types: [mean]
+        units:
+          temperature: °C
+      response_variable: settimanali
+    - action: recorder.get_statistics
+      data:
+        statistic_ids: "{{ fonti }}"
+        start_time: "{{ mese }}"
+        period: month
+        types: [mean]
+        units:
+          temperature: °C
+      response_variable: mensili
+  sensor:
+    - name: Medie ambientali per periodo
+      unique_id: homelab_medie_ambientali_per_periodo
+      default_entity_id: sensor.medie_ambientali_per_periodo
+      device_class: timestamp
+      state: "{{ utcnow().isoformat() }}"
+      attributes:
+        medie: >-
+          {%- set dati = namespace(periodi={}) -%}
+          {%- for periodo, risposta in {'oggi': giornaliere, 'settimana': settimanali, 'mese': mensili}.items() -%}
+            {%- set misure = namespace(fonti={}) -%}
+            {%- for fonte in fonti -%}
+              {%- set riga = risposta.statistics.get(fonte, []) | first | default({}) -%}
+              {%- set misure.fonti = dict(misure.fonti, **{fonte: riga.get('mean')}) -%}
+            {%- endfor -%}
+            {%- set dati.periodi = dict(dati.periodi, **{periodo: misure.fonti}) -%}
+          {%- endfor -%}
+          {{- dati.periodi -}}
