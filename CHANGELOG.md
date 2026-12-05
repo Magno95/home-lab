@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.10.0 — 2026-12-05
+
+- Collegato il sensore ambiente del Bagno alla nuova valvola SONOFF e verificata la lettura sul termostato.
+
 ## v1.9.0 — 2026-12-05
 
 - Attivata la sincronizzazione della temperatura ambiente con la valvola SONOFF dello Studio e verificato che il termostato usi la lettura del sensore della stanza.

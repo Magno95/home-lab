@@ -37,6 +37,14 @@ Il 5 dicembre 2026, alle 16:31 CET, l’accensione del sensore esterno ha avviat
 
 Per tornare al sensore interno, disattiva l’automazione e spegni **External temperature sensor** dalla configurazione del dispositivo. [Automazione](http://192.168.1.37/config/automation/edit/1796484644958) · [Calorifero Studio](http://192.168.1.37/config/devices/device/9cfccbd88358330eb3f36f62716af0b9)
 
+## Temperatura ambiente del Calorifero Bagno
+
+La valvola SONOFF TRVZB **Calorifero Bagno** è abbinata in ZHA, nell’area Bagno. Usa la lettura del sensore SNZB-02D `sensor.sensore_bagno_temperatura`, che l’automazione sincronizza quando cambia, all’avvio di Home Assistant, all’attivazione del sensore esterno o quando l’ingresso ZHA torna disponibile. [Calorifero Bagno](http://192.168.1.37/config/devices/device/dc2bc8635854342957253f9e0709e93d) · [Automazione attiva](http://192.168.1.37/config/automation/edit/1796485377622) · [Configurazione YAML](../services/home-assistant/calorifero-bagno-temperatura-ambiente.yaml)
+
+Il 5 dicembre 2026 alle 16:43 CET, sensore ambiente, ingresso ZHA e termostato indicavano tutti **19,1 °C**. Il termostato indicava **19 °C** come obiettivo, con riscaldamento inattivo e batteria al **100%**.
+
+Per tornare al sensore interno, disattiva l’automazione del Bagno e spegni **External temperature sensor** nella pagina della valvola.
+
 ## Temperature in Panoramica
 
 La [Panoramica](http://192.168.1.37/home/overview) mostra sotto il nome della stanza la lettura del sensore di temperatura selezionato nelle impostazioni dell’area. Il 29 novembre sono state verificate in Chrome le schede di **Bagno** (17,3 °C), **Camera da letto** (19,5 °C) e **Studio** (19,7 °C). [Impostazioni delle aree](https://www.home-assistant.io/docs/organizing/areas/#editing-an-area)

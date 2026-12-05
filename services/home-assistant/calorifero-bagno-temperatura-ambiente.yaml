@@ -1,0 +1,38 @@
+alias: Calorifero Bagno - temperatura ambiente
+description: Sincronizza il sensore del Bagno con l'ingresso di temperatura esterna della valvola SONOFF.
+triggers:
+  - trigger: temperature.changed
+    target:
+      entity_id: sensor.sensore_bagno_temperatura
+    options:
+      threshold:
+        type: any
+  - trigger: homeassistant
+    event: start
+  - trigger: state
+    entity_id: switch.bagno_calorifero_bagno_external_temperature_sensor
+    to: "on"
+  - trigger: state
+    entity_id: number.bagno_calorifero_bagno_external_temperature_sensor_value
+    from:
+      - unknown
+      - unavailable
+    not_to:
+      - unknown
+      - unavailable
+conditions:
+  - condition: state
+    entity_id: switch.bagno_calorifero_bagno_external_temperature_sensor
+    state: "on"
+actions:
+  - variables:
+      temperatura: "{{ states('sensor.sensore_bagno_temperatura') | float(-1) }}"
+  - condition: template
+    value_template: "{{ 0 <= temperatura <= 99.9 }}"
+  - action: number.set_value
+    target:
+      entity_id: number.bagno_calorifero_bagno_external_temperature_sensor_value
+    data:
+      value: "{{ temperatura }}"
+mode: queued
+max: 5
