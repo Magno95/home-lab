@@ -25,6 +25,7 @@ Installata via SSH su `pve` il 25 novembre 2026. L’installazione parte da un�
 - Terza presa SONOFF S60ZBTPF rilevata in ZHA il 29 novembre, rinominata [Presa stufetta](http://192.168.1.37/config/devices/device/d6bf104bc69711c78f4e7e21c0075f37) e assegnata a Bagno. Con la presa spenta, Home Assistant mostrava 0 W e 0 kWh.
 - Secondo SONOFF SNZB-02D abbinato in ZHA il 29 novembre e assegnato all’area Bagno con il nome **Sensore bagno**. Dopo l’inizializzazione la scheda del dispositivo ha mostrato valori per temperatura, umidità e batteria. [Sensore bagno](http://192.168.1.37/config/devices/device/554bbbc366ea8d09491a43b5872aeeed)
 - Terzo SONOFF SNZB-02D rilevato in ZHA il 29 novembre, rinominato **Sensore camera da letto** e assegnato all’area Camera da letto. La scheda del dispositivo ha mostrato valori per temperatura, umidità e batteria. [Sensore camera da letto](http://192.168.1.37/config/devices/device/76de1f4d70d24a968dbd5bd6fd348216)
+- Valvola SONOFF TRVZB abbinata in ZHA il 5 dicembre 2026 con il nome [Calorifero Studio](http://192.168.1.37/config/devices/device/9cfccbd88358330eb3f36f62716af0b9) e assegnata all’area Studio. Il Recorder ha registrato 22,2 °C di temperatura rilevata, obiettivo 19 °C, modalità riscaldamento con richiesta inattiva e batteria al 100%. Il termostato è `climate.studio_calorifero_studio_termostato` e la batteria è `sensor.studio_calorifero_studio_batteria`. [Manuale SONOFF](https://support.sonoff.tech/trvzb-usermanual/)
 
 ## Temperature in Panoramica
 

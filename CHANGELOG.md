@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.8.0 — 2026-12-05
+
+- Documentato l’abbinamento ZHA della valvola SONOFF TRVZB dello Studio e verificate le letture del termostato e della batteria.
+
 ## v1.7.0 — 2026-12-01
 
 - Aggiunti alla vista Lavasciuga lo stato rilevato dalla potenza e i conteggi di lavaggi e asciugature per giorno, settimana e mese correnti.
