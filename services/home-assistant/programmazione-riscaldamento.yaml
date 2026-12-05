@@ -18,6 +18,13 @@ actions:
       temperatura: "{{ trigger.to_state.attributes.get('temperatura') | float(none) }}"
   - condition: template
     value_template: >
+      {{
+        not trigger.to_state.attributes.get('continua', false)
+        or trigger.from_state is none
+        or (trigger.from_state.attributes.get('temperatura') | float(none)) != temperatura
+      }}
+  - condition: template
+    value_template: >
       {% set minima = state_attr(termostato, 'min_temp') | float(none) %}
       {% set massima = state_attr(termostato, 'max_temp') | float(none) %}
       {{ has_value(termostato) and temperatura is number and minima is number
