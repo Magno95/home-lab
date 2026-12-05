@@ -91,18 +91,22 @@ Le plance sono nella barra laterale di Home Assistant. I grafici di temperatura,
 
 ## Apple Casa
 
-Il 25 novembre 2026 è stato configurato **Prese Bagno** con l’integrazione HomeKit Bridge in `/config/configuration.yaml`. Il filtro `include_entities` pubblica i comandi delle prese come accessori `outlet`.
+Il 25 novembre 2026 è stato configurato **Prese Bagno** con l’integrazione HomeKit Bridge in `/config/configuration.yaml`. Il filtro `include_entities` pubblica le prese come accessori `outlet` e i caloriferi come accessori `thermostat`.
 
 | Nome in Casa | Entità Home Assistant |
 |---|---|
 | Presa lavasciuga | `switch.sonoff_s60zbtpf` |
 | Presa scaldasalviette | `switch.sonoff_s60zbtpf_2` |
 | Presa stufetta | `switch.presa_stufetta` |
+| Calorifero Studio | `climate.studio_calorifero_studio_termostato` |
+| Calorifero Bagno | `climate.bagno_calorifero_bagno_termostato` |
 
 - Dopo `ha core check` e il riavvio di Core, Home Assistant ha risposto via HTTP e ha registrato nuovamente lo stato di entrambe le prese. Il Mac ha rilevato `Prese Bagno` via Bonjour (`_hap._tcp`) sulla porta `21063/tcp`. L’endpoint HomeKit ha risposto HTTP 401 a una richiesta senza abbinamento.
 - Per abbinare il bridge, apri **Notifiche** in Home Assistant sul Mac. Su iPhone o iPad connesso al Wi‑Fi di casa, apri **Casa → + → Aggiungi accessorio** e scansiona il QR. Puoi anche selezionare **Prese Bagno** tra gli accessori rilevati e inserire il codice a otto cifre della stessa notifica. L’abbinamento del bridge aggiunge entrambe le prese, che puoi assegnare alla stanza **Bagno**. Il 25 novembre l’utente ha confermato il collegamento e Home Assistant ha registrato l’abbinamento. [Home Assistant](http://192.168.1.37/) · [Guida HomeKit Bridge](https://www.home-assistant.io/integrations/homekit/#setup) · [Guida Apple](https://support.apple.com/it-it/guide/iphone/-iph125110541/ios)
 - Casa offre accensione, spegnimento e stato delle prese. Le misure di energia e potenza sono disponibili in [Storico prese](http://192.168.1.37/storico-prese).
 - Il 29 novembre 2026 la **Presa stufetta** è stata aggiunta al bridge esistente e verificata spenta nell’app Casa sul Mac, nella stanza **Predefinita**. Per rimuovere questa presa dal bridge, elimina `switch.presa_stufetta` sia da `include_entities` sia da `entity_config`, poi esegui `ha core check` e riavvia Core.
+- Il 5 dicembre 2026 sono stati aggiunti i due termostati a `include_entities` e a `entity_config` con i nomi in tabella. Dopo `ha core check` e `homekit.reload`, il bridge già abbinato ha mostrato entrambi i termostati nell’app Casa sul Mac, nella stanza **Predefinita**. [Ricarica HomeKit](https://www.home-assistant.io/actions/homekit.reload/)
+- Per rimuovere i termostati, elimina le due entità da `include_entities` e `entity_config`, quindi esegui `ha core check` e `homekit.reload`. La copia precedente è `/config/configuration.yaml.before-homekit-termostati-20261205`.
 - Per disattivare il bridge, rimuovi **Prese Bagno** da Casa se è già abbinato, elimina il blocco `homekit:` da `configuration.yaml`, esegui `ha core check` e riavvia Core. La copia precedente alla modifica è `/config/configuration.yaml.before-homekit-20261125`. Per il ripristino su un’altra istanza conserva anche i file `.storage/homekit.*` se vuoi mantenere l’abbinamento. [Migrazione HomeKit](https://www.home-assistant.io/integrations/homekit/#move-home-assistant-install)
 
 ## Timer dello scaldasalviette

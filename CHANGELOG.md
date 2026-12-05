@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.11.0 — 2026-12-05
+
+- Aggiunti i termostati del Bagno e dello Studio al bridge HomeKit già abbinato e verificata la loro comparsa in Apple Casa.
+
 ## v1.10.0 — 2026-12-05
 
 - Collegato il sensore ambiente del Bagno alla nuova valvola SONOFF e verificata la lettura sul termostato.
