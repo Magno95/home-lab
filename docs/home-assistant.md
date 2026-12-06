@@ -45,6 +45,12 @@ Il 5 dicembre 2026 alle 16:43 CET, sensore ambiente, ingresso ZHA e termostato i
 
 Per tornare al sensore interno, disattiva l’automazione del Bagno e spegni **External temperature sensor** nella pagina della valvola.
 
+### Ripristino della sorgente esterna dopo l’aggiornamento firmware
+
+Il 5 dicembre 2026, durante il passaggio dalla versione 1.4.4 alla 1.4.9, gli interruttori **External temperature sensor** sono passati a **Spento** sullo Studio alle 18:00 e sul Bagno alle 18:01 CET. Il 6 dicembre il sensore del Bagno riportava **17,9 °C** mentre il termostato usava **20,0 °C** e risultava inattivo.
+
+Il 6 dicembre alle 13:49 CET sono stati riattivati entrambi gli interruttori dalla configurazione ZHA. Verificata la sincronizzazione di sensore ambiente, ingresso ZHA e termostato a **17,9 °C** nel Bagno e **19,3 °C** nello Studio. Il Bagno indicava **Riscaldamento** con obiettivo **20 °C**. Per ripetere il ripristino dopo un aggiornamento, accendi **External temperature sensor** nella pagina della valvola e controlla che la temperatura attuale del termostato coincida con quella del sensore della stanza. [Calorifero Bagno](http://192.168.1.37/config/devices/device/dc2bc8635854342957253f9e0709e93d) · [Calorifero Studio](http://192.168.1.37/config/devices/device/9cfccbd88358330eb3f36f62716af0b9)
+
 ## Programmazione del riscaldamento
 
 La plancia **Riscaldamento** mostra temperatura ambiente e obiettivo per Bagno e Studio. I pulsanti **Modifica fasce** aprono i rispettivi calendari `schedule.programma_bagno` e `schedule.programma_studio`, creati come aiutanti **Calendarizzazione**. Nella griglia settimanale crea una fascia, aprila e inserisci in **Dati aggiuntivi** un valore come `temperatura: 20.5` in °C, con il punto per i decimali. Salva la fascia e seleziona **Aggiorna** per salvare il calendario. [Plancia Riscaldamento](http://192.168.1.37/dashboard-riscaldamento/caloriferi) · [Calendari Home Assistant](https://www.home-assistant.io/integrations/schedule/#adding-additional-data)

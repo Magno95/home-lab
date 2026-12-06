@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.15.1 — 2026-12-06
+
+- Riattivata e verificata la sorgente di temperatura esterna delle valvole di Bagno e Studio dopo l’aggiornamento firmware.
+
 ## v1.15.0 — 2026-12-05
 
 - Aggiunti a Storico sensori i grafici di temperatura effettiva e obiettivo dei caloriferi e le medie ambientali del giorno, della settimana e del mese per Bagno e Studio.
