@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.15.2 — 2026-12-07
+
+- Documentato il controllo della soglia di riapertura e della modalità del termostato del Bagno.
+
 ## v1.15.1 — 2026-12-06
 
 - Riattivata e verificata la sorgente di temperatura esterna delle valvole di Bagno e Studio dopo l’aggiornamento firmware.

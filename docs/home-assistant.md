@@ -51,6 +51,12 @@ Il 5 dicembre 2026, durante il passaggio dalla versione 1.4.4 alla 1.4.9, gli in
 
 Il 6 dicembre alle 13:49 CET sono stati riattivati entrambi gli interruttori dalla configurazione ZHA. Verificata la sincronizzazione di sensore ambiente, ingresso ZHA e termostato a **17,9 °C** nel Bagno e **19,3 °C** nello Studio. Il Bagno indicava **Riscaldamento** con obiettivo **20 °C**. Per ripetere il ripristino dopo un aggiornamento, accendi **External temperature sensor** nella pagina della valvola e controlla che la temperatura attuale del termostato coincida con quella del sensore della stanza. [Calorifero Bagno](http://192.168.1.37/config/devices/device/dc2bc8635854342957253f9e0709e93d) · [Calorifero Studio](http://192.168.1.37/config/devices/device/9cfccbd88358330eb3f36f62716af0b9)
 
+### Stato inattivo e soglia di riapertura
+
+Il 7 dicembre alle 08:19 CET, la valvola del Bagno era in modalità **Riscaldamento** e riportava attività **Inattivo**. Il sensore ambiente, l’ingresso ZHA e il termostato indicavano tutti **18,5 °C**. Con obiettivo **19 °C** e **Temperature control accuracy** impostata a **−1 °C**, la valvola riapre intorno a **18 °C**. Lo storico mostra che alle 07:30 l’obiettivo era sceso da 20,5 a 19 °C e la valvola era diventata inattiva dopo aver letto 19,1 °C. [Attività dei termostati](https://www.home-assistant.io/integrations/climate/) · [Soglia di riapertura del modello](https://www.zigbee2mqtt.io/devices/TRVZB.html#temperature-accuracy-numeric)
+
+Alle 08:25 la valvola è passata alla modalità automatica interna, esposta da ZHA come `heat_cool`. Le fasce di Home Assistant sono state configurate per l’uso in modalità **Riscaldamento**. [Modalità della valvola](https://support.sonoff.tech/trvzb-usermanual/)
+
 ## Programmazione del riscaldamento
 
 La plancia **Riscaldamento** mostra temperatura ambiente e obiettivo per Bagno e Studio. I pulsanti **Modifica fasce** aprono i rispettivi calendari `schedule.programma_bagno` e `schedule.programma_studio`, creati come aiutanti **Calendarizzazione**. Nella griglia settimanale crea una fascia, aprila e inserisci in **Dati aggiuntivi** un valore come `temperatura: 20.5` in °C, con il punto per i decimali. Salva la fascia e seleziona **Aggiorna** per salvare il calendario. [Plancia Riscaldamento](http://192.168.1.37/dashboard-riscaldamento/caloriferi) · [Calendari Home Assistant](https://www.home-assistant.io/integrations/schedule/#adding-additional-data)
