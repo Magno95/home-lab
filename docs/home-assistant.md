@@ -57,6 +57,12 @@ Il 7 dicembre alle 08:19 CET, la valvola del Bagno era in modalità **Riscaldame
 
 Alle 08:25 la valvola è passata alla modalità automatica interna, esposta da ZHA come `heat_cool`. Le fasce di Home Assistant sono state configurate per l’uso in modalità **Riscaldamento**. Alle 08:34 il Bagno risultava ancora in modalità automatica, con sensore esterno attivo e obiettivo della fascia corrente pari a 19 °C. La configurazione attiva dell’automazione invia solo la temperatura al cambio di fascia. [Modalità della valvola](https://support.sonoff.tech/trvzb-usermanual/)
 
+### Ripristino della modalità Riscaldamento
+
+L’automazione del Bagno riporta la valvola in **Riscaldamento** quando ZHA segnala la modalità **Automatica** (`heat_cool`). Il trigger di stato copre anche il ritorno online in quella modalità. L’azione scrive solo la modalità, così una regolazione manuale della temperatura può valere fino alla fascia successiva. Se vuoi usare la programmazione interna, disattiva questa automazione e seleziona **Automatica** sulla valvola. [Automazione attiva](http://192.168.1.37/config/automation/edit/1796630963442) · [YAML](../services/home-assistant/bagno-modalita-riscaldamento.yaml)
+
+Il 7 dicembre 2026 alle 09:14 CET la prova Zigbee ha mostrato il passaggio da Automatica a Riscaldamento in circa un secondo, con l’obiettivo manuale a **18,5 °C** ancora attivo dopo il ritorno. La plancia e lo storico hanno poi confermato **Riscaldamento**, obiettivo **19 °C** della fascia corrente e sensore esterno attivo.
+
 ## Programmazione del riscaldamento
 
 La plancia **Riscaldamento** mostra temperatura ambiente e obiettivo per Bagno e Studio. I pulsanti **Modifica fasce** aprono i rispettivi calendari `schedule.programma_bagno` e `schedule.programma_studio`, creati come aiutanti **Calendarizzazione**. Nella griglia settimanale crea una fascia, aprila e inserisci in **Dati aggiuntivi** un valore come `temperatura: 20.5` in °C, con il punto per i decimali. Salva la fascia e seleziona **Aggiorna** per salvare il calendario. [Plancia Riscaldamento](http://192.168.1.37/dashboard-riscaldamento/caloriferi) · [Calendari Home Assistant](https://www.home-assistant.io/integrations/schedule/#adding-additional-data)

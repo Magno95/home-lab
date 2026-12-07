@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.16.0 — 2026-12-07
+
+- Aggiunta e verificata l’automazione che riporta il Calorifero Bagno da Automatica a Riscaldamento, conservando l’obiettivo impostato.
+
 ## v1.15.3 — 2026-12-07
 
 - Documentato l’esito del controllo sulla modalità del Calorifero Bagno e sull’azione al cambio di fascia.
