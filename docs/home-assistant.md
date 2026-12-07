@@ -55,7 +55,7 @@ Il 6 dicembre alle 13:49 CET sono stati riattivati entrambi gli interruttori dal
 
 Il 7 dicembre alle 08:19 CET, la valvola del Bagno era in modalità **Riscaldamento** e riportava attività **Inattivo**. Il sensore ambiente, l’ingresso ZHA e il termostato indicavano tutti **18,5 °C**. Con obiettivo **19 °C** e **Temperature control accuracy** impostata a **−1 °C**, la valvola riapre intorno a **18 °C**. Lo storico mostra che alle 07:30 l’obiettivo era sceso da 20,5 a 19 °C e la valvola era diventata inattiva dopo aver letto 19,1 °C. [Attività dei termostati](https://www.home-assistant.io/integrations/climate/) · [Soglia di riapertura del modello](https://www.zigbee2mqtt.io/devices/TRVZB.html#temperature-accuracy-numeric)
 
-Alle 08:25 la valvola è passata alla modalità automatica interna, esposta da ZHA come `heat_cool`. Le fasce di Home Assistant sono state configurate per l’uso in modalità **Riscaldamento**. [Modalità della valvola](https://support.sonoff.tech/trvzb-usermanual/)
+Alle 08:25 la valvola è passata alla modalità automatica interna, esposta da ZHA come `heat_cool`. Le fasce di Home Assistant sono state configurate per l’uso in modalità **Riscaldamento**. Alle 08:34 il Bagno risultava ancora in modalità automatica, con sensore esterno attivo e obiettivo della fascia corrente pari a 19 °C. La configurazione attiva dell’automazione invia solo la temperatura al cambio di fascia. [Modalità della valvola](https://support.sonoff.tech/trvzb-usermanual/)
 
 ## Programmazione del riscaldamento
 

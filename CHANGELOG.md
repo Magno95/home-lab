@@ -4,6 +4,10 @@ Le versioni di questo changelog si riferiscono al repository Home-lab. Le versio
 
 ## Non rilasciato
 
+## v1.15.3 — 2026-12-07
+
+- Documentato l’esito del controllo sulla modalità del Calorifero Bagno e sull’azione al cambio di fascia.
+
 ## v1.15.2 — 2026-12-07
 
 - Documentato il controllo della soglia di riapertura e della modalità del termostato del Bagno.
